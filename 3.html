@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>성균 한국어 3급 수업 메이트 (2026-4학기)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Noto Sans KR -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pretendard"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF7F4',
+            champagne: '#EAE2D9',
+            plum: {
+              DEFAULT: '#5B4269',
+              dark: '#463152',
+              soft: '#F4EFF7',
+              border: '#DFD2E8'
+            },
+            rose: {
+              gold: '#C77B86',
+              dark: '#A9616C',
+              soft: '#FDF2F4',
+              border: '#F2D5DA'
+            },
+            gold: {
+              DEFAULT: '#D4A974',
+              soft: '#FBF5EB',
+              border: '#EEDBC0'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      background-color: #FAF7F4;
+      color: #2D242C;
+    }
+    /* Custom elegant scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF7F4; }
+    ::-webkit-scrollbar-thumb { background: #D8CEC4; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8A99A; }
+
+    .nav-tab-active {
+      color: #5B4269;
+      border-bottom: 2.5px solid #5B4269;
+      font-weight: 700;
+    }
+    .card-luxury {
+      background: #FFFFFF;
+      border: 1px solid #EAE2D9;
+      box-shadow: 0 4px 20px -4px rgba(91, 66, 105, 0.06);
+    }
+    .schedule-btn-active {
+      background: #F4EFF7;
+      border-color: #5B4269;
+      box-shadow: 0 2px 8px rgba(91, 66, 105, 0.1);
+    }
+    @keyframes fadeSlideUp {
+      from { transform: translate(-50%, 16px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-anim {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-plum-soft selection:text-plum">
+
+  <!-- ========================================================= -->
+  <!-- 상단 네비게이션 헤더 -->
+  <!-- ========================================================= -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-champagne sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 md:py-0 md:h-[72px] gap-3 md:gap-0">
+        <!-- 브랜드 로고 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#5B4269] via-[#7A5684] to-[#C77B86] flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+            3
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg font-extrabold text-[#2D242C] tracking-tight">성균 한국어 3급 수업 메이트</h1>
+              <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-soft text-[#9E7540] border border-gold-border">2026-4학기</span>
+            </div>
+            <p class="text-xs text-[#7D6E7B] font-medium">교사용 올인원 수업 가이드 · 1~16과 사전 · HWP 문제 은행</p>
+          </div>
+        </div>
+
+        <!-- 4개 메인 탭 -->
+        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1 md:pb-0" aria-label="메인 메뉴">
+          <button onclick="switchTab('schedule')" id="tab-schedule"
+            class="nav-tab-active px-3.5 py-2.5 md:py-6 text-sm whitespace-nowrap transition-all flex items-center gap-1.5 hover:text-plum">
+            <span>📅</span> 세부계획표 & 가이드
+          </button>
+          <button onclick="switchTab('dict')" id="tab-dict"
+            class="px-3.5 py-2.5 md:py-6 text-sm font-medium text-[#6B5E69] whitespace-nowrap transition-all flex items-center gap-1.5 hover:text-plum border-b-2 border-transparent">
+            <span>📚</span> 1~16과 사전
+          </button>
+          <button onclick="switchTab('qbank')" id="tab-qbank"
+            class="px-3.5 py-2.5 md:py-6 text-sm font-medium text-[#6B5E69] whitespace-nowrap transition-all flex items-center gap-1.5 hover:text-plum border-b-2 border-transparent">
+            <span>📝</span> 문제 은행
+          </button>
+          <button onclick="switchTab('manage')" id="tab-manage"
+            class="px-3.5 py-2.5 md:py-6 text-sm font-medium text-[#6B5E69] whitespace-nowrap transition-all flex items-center gap-1.5 hover:text-plum border-b-2 border-transparent">
+            <span>📥</span> 계획표 관리
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨텐츠 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 📅 세부계획표 & 수업 가이드 -->
+    <!-- ========================================================= -->
+    <section id="view-schedule" class="block space-y-5">
+      <!-- 상단 필터 바 -->
+      <div class="card-luxury rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- 주차 필터 -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" id="week-filter-bar"></div>
+          <!-- 과 필터 + 검색 -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+            <select id="unit-filter" onchange="renderScheduleList()"
+              class="text-sm border border-champagne rounded-xl px-3 py-2 bg-ivory text-[#3D313B] font-medium focus:outline-none focus:ring-2 focus:ring-plum/40">
+              <option value="ALL">전체 과 (1~16과)</option>
+            </select>
+            <div class="relative flex-1 sm:w-56">
+              <input type="text" id="schedule-search" oninput="renderScheduleList()"
+                placeholder="날짜, 문법, 어휘 검색..."
+                class="w-full text-sm border border-champagne rounded-xl pl-9 pr-3 py-2 bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-plum/40" />
+              <span class="absolute left-3 top-2.5 text-[#9B8D98] text-sm">🔍</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 좌우 2단 분할 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- 좌측: 12주차 날짜순 일정 -->
+        <div class="lg:col-span-5 xl:col-span-4 card-luxury rounded-2xl overflow-hidden flex flex-col max-h-[76vh]">
+          <div class="px-4 py-3.5 border-b border-champagne bg-[#FDFBF9] flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[#2D242C] flex items-center gap-1.5">
+              <span>🗓️</span> 26-4학기 세부계획표
+            </h2>
+            <span id="schedule-count" class="text-xs font-bold text-plum bg-plum-soft px-2.5 py-0.5 rounded-full border border-plum-border">0일</span>
+          </div>
+          <div id="schedule-list" class="overflow-y-auto p-3 space-y-3"></div>
+        </div>
+
+        <!-- 우측: 상세 수업 가이드 패널 -->
+        <div class="lg:col-span-7 xl:col-span-8 card-luxury rounded-2xl p-5 sm:p-7 min-h-[68vh]" id="guide-panel"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 📚 1~16과 어휘·문법 사전 -->
+    <!-- ========================================================= -->
+    <section id="view-dict" class="hidden space-y-6">
+      <!-- 피동사 / 사동사 특강 카드 토글 -->
+      <div class="card-luxury rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#2D242C]">📚 성균 한국어 3급 (1~16과) 어휘·문법 사전</h2>
+            <p class="text-xs sm:text-sm text-[#7D6E7B] mt-0.5">과를 선택하거나 문법·어휘 칩을 클릭하면 교사용 수업 가이드가 바로 열립니다.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openSpecialModal('passive')"
+              class="px-3.5 py-2 rounded-xl bg-plum-soft hover:bg-[#EAE0F2] text-plum border border-plum-border text-xs sm:text-sm font-bold transition-colors">
+              ✨ 7과·13과 피동사 정리표
+            </button>
+            <button onclick="openSpecialModal('causative')"
+              class="px-3.5 py-2 rounded-xl bg-rose-soft hover:bg-[#F9E3E7] text-rose-dark border border-rose-border text-xs sm:text-sm font-bold transition-colors">
+              ✨ 11과 사동사 정리표
+            </button>
+          </div>
+        </div>
+
+        <!-- 1~16과 빠른 선택 칩 -->
+        <div id="dict-unit-chips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- 선택된 과 상세 카드 + 전체 그리드 -->
+      <div id="dict-content" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 📝 문제 은행 (HWP·워드 복붙 & 다운로드) -->
+    <!-- ========================================================= -->
+    <section id="view-qbank" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- 좌측: 단원별 문제 목록 + 새 문제 추가 버튼 -->
+        <div class="lg:col-span-4 card-luxury rounded-2xl overflow-hidden">
+          <div class="px-4 py-4 border-b border-champagne bg-[#FDFBF9] flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-[#2D242C]">📝 단원별 문제 은행</h2>
+              <p class="text-xs text-[#7D6E7B] mt-0.5">1~2급 & 해당 과 3급 어휘·문법 구성</p>
+            </div>
+            <button onclick="toggleAddQuestionForm()"
+              class="px-3 py-1.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-bold shadow-sm transition-colors">
+              + 새 문제
+            </button>
+          </div>
+          <div id="qbank-sidebar" class="p-3 space-y-4 max-h-[70vh] overflow-y-auto"></div>
+        </div>
+
+        <!-- 우측: 문제지 미리보기 & 액션 바 -->
+        <div class="lg:col-span-8 space-y-5">
+          <!-- 새 문제 직접 추가 폼 (토글) -->
+          <div id="add-q-form" class="hidden card-luxury rounded-2xl p-5 sm:p-6 border-plum/30 bg-plum-soft/30">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-extrabold text-plum">➕ 나만의 문제 직접 추가하기 (자동 저장)</h3>
+              <button onclick="toggleAddQuestionForm()" class="text-xs font-bold text-[#7D6E7B] hover:text-[#2D242C]">닫기 ✕</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+              <input type="text" id="new-q-unit" placeholder="과 (예: 5과)" class="text-sm border border-champagne rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-plum/40">
+              <input type="text" id="new-q-type" placeholder="유형 (예: 어휘 1 대화 문제)" class="text-sm border border-champagne rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-plum/40">
+              <input type="text" id="new-q-box" placeholder="보기 단어 (예: 굽다 / 볶다 / 삶다)" class="text-sm border border-champagne rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-plum/40">
+            </div>
+            <textarea id="new-q-lines" rows="3" placeholder="대화 내용을 입력하세요 (줄바꿈 구분)&#10;예) 미나: 뚜언 씨, 저녁에 뭐 만들 거예요?&#10;뚜언: 냉장고에 있는 채소를 (          )아서/어서 볶음밥을 만들 거예요." class="w-full text-sm border border-champagne rounded-xl p-3 bg-white focus:outline-none focus:ring-2 focus:ring-plum/40 mb-3"></textarea>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="new-q-answer" placeholder="정답 (예: 볶)" class="flex-1 text-sm border border-champagne rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-plum/40">
+              <button onclick="saveCustomQuestion()" class="px-5 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-sm font-bold shadow-sm transition-colors">문제 은행에 저장</button>
+            </div>
+          </div>
+
+          <!-- 문제지 미리보기 카드 -->
+          <div class="card-luxury rounded-2xl overflow-hidden">
+            <div class="p-4 sm:px-6 border-b border-champagne bg-[#FDFBF9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input type="checkbox" id="toggle-answers" checked onchange="renderQuestionPreview()" class="sr-only peer">
+                <div class="w-11 h-6 bg-[#D8CEC4] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#D8CEC4] after:border after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:bg-plum"></div>
+                <span class="text-sm font-bold text-[#3D313B]" id="toggle-answers-label">정답 보기 (교사용)</span>
+              </label>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="copyCurrentQuestionSet()"
+                  class="px-4 py-2 rounded-xl bg-plum hover:bg-plum-dark text-white text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5">
+                  <span>📋</span> 한글(HWP)·워드 복사
+                </button>
+                <button onclick="downloadCurrentQuestionSet('doc')"
+                  class="px-3.5 py-2 rounded-xl bg-rose-gold hover:bg-rose-dark text-white text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5">
+                  <span>⬇️</span> Word(.doc)
+                </button>
+                <button onclick="downloadCurrentQuestionSet('txt')"
+                  class="px-3.5 py-2 rounded-xl bg-white hover:bg-ivory text-[#4A3E48] border border-champagne text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5">
+                  <span>⬇️</span> .txt
+                </button>
+              </div>
+            </div>
+            <div id="qbank-preview" class="p-5 sm:p-8 space-y-6"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: 📥 세부계획표 관리 (엑셀 붙여넣기 & CSV 내보내기) -->
+    <!-- ========================================================= -->
+    <section id="view-manage" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 좌측: 엑셀 붙여넣기 -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="card-luxury rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-base font-extrabold text-[#2D242C]">📋 엑셀 / 구글 시트 일괄 붙여넣기</h2>
+              <span class="text-xs font-bold text-plum bg-plum-soft px-2.5 py-0.5 rounded-full">날짜순 자동 정렬</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#7D6E7B] mb-3 leading-relaxed">
+              엑셀에서 <strong>[날짜 / 주차 / 교시 / 과 / 영역 / 진도제목]</strong> 6개 열을 복사해 붙여넣으세요. (탭 또는 쉼표 구분)
+            </p>
+            <textarea id="bulk-input" rows="5"
+              placeholder="2026-12-20&#9;4주차&#9;1교시&#9;5과&#9;문법&#9;5과 문법 보충: -더니 vs -았/었더니&#10;2026-12-20&#9;4주차&#9;2교시&#9;5과&#9;말하기&#9;우리 반 최고 맛집 소개하기"
+              class="w-full text-xs sm:text-sm border border-champagne rounded-xl p-3 bg-ivory focus:bg-white focus:outline-none focus:ring-2 focus:ring-plum/40 font-mono mb-3"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="importBulkSchedule()"
+                class="px-4 py-2.5 rounded-xl bg-plum hover:bg-plum-dark text-white text-sm font-bold shadow-sm transition-colors">
+                ✨ 날짜순 정렬 반영
+              </button>
+              <button onclick="fillBulkExample()"
+                class="px-3.5 py-2.5 rounded-xl bg-gold-soft hover:bg-[#F3E6D0] text-[#8E6636] border border-gold-border text-sm font-semibold transition-colors">
+                예시 채우기
+              </button>
+            </div>
+          </div>
+
+          <!-- 내보내기 & 초기화 카드 -->
+          <div class="card-luxury rounded-2xl p-5 sm:p-6 space-y-4">
+            <h2 class="text-base font-extrabold text-[#2D242C]">⚙️ 계획표 내보내기 & 초기화</h2>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="exportScheduleCSV()"
+                class="px-4 py-2.5 rounded-xl bg-rose-gold hover:bg-rose-dark text-white text-sm font-bold shadow-sm transition-colors flex items-center gap-1.5">
+                <span>⬇️</span> 현재 계획표 CSV 내보내기
+              </button>
+              <button onclick="document.getElementById('reset-confirm-box').classList.remove('hidden')"
+                class="px-4 py-2.5 rounded-xl bg-rose-soft hover:bg-[#F8DCE1] text-rose-dark border border-rose-border text-sm font-bold transition-colors">
+                🔄 26-4학기 기본 계획표로 초기화
+              </button>
+            </div>
+            <!-- 인라인 초기화 확인 (confirm() 미사용) -->
+            <div id="reset-confirm-box" class="hidden p-3.5 rounded-xl bg-rose-soft border border-rose-border flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-rose-dark">직접 추가한 일정이 지워지고 26-4학기 기본 계획표로 복원됩니다. 진행할까요?</span>
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="confirmResetSchedule()" class="px-3 py-1 rounded-lg bg-rose-dark text-white text-xs font-bold">초기화</button>
+                <button onclick="document.getElementById('reset-confirm-box').classList.add('hidden')" class="px-3 py-1 rounded-lg bg-white text-[#5B4F59] border border-champagne text-xs font-bold">취소</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 현재 저장된 일정 목록 -->
+        <div class="lg:col-span-6 card-luxury rounded-2xl p-5 sm:p-6 flex flex-col max-h-[76vh]">
+          <div class="pb-3 border-b border-champagne flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-extrabold text-[#2D242C]">🗂️ 저장된 세부계획표 목록</h2>
+              <p class="text-xs text-[#7D6E7B]">총 <span id="manage-total-count" class="font-bold text-plum">0</span>개 항목 (자동 저장)</p>
+            </div>
+          </div>
+          <div id="manage-list" class="overflow-y-auto divide-y divide-champagne/60 mt-2 flex-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 피동사 / 사동사 / 가이드 모달 -->
+  <!-- ========================================================= -->
+  <div id="special-modal" class="fixed inset-0 z-50 hidden bg-[#2D242C]/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-champagne shadow-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-champagne bg-[#FDFBF9] flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-extrabold text-plum">정리표</h3>
+        <button onclick="closeSpecialModal()" class="w-8 h-8 rounded-full hover:bg-plum-soft text-[#7D6E7B] hover:text-plum font-bold flex items-center justify-center transition-colors">✕</button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 (alert 대체) -->
+  <div id="toast-wrap" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-[#2D242C] text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold flex items-center gap-2 border border-white/10">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">완료되었습니다.</span>
+    </div>
+  </div>
+
+  <!-- 클립보드 복사용 숨겨진 textarea -->
+  <textarea id="clip-helper" class="fixed -top-96 left-0 opacity-0 pointer-events-none"></textarea>
+
+  <script>
+    // =========================================================================
+    // 1. 1~16과 마스터 데이터 (어휘 1, 어휘 2, 문법 4개 + 교사용 가이드 메타)
+    // =========================================================================
+    const UNITS_MASTER = [
+      {
+        unit: '1과', title: '동아리 문화',
+        v1: ['사진 동아리', '토론 동아리', '봉사 동아리', '산악 동아리', '여행 동아리', '취업 동아리', '토론하다', '교류하다', '주고받다', '제공하다', '공감하다', '극복하다', '활동적이다', '체험하다', '알차다'],
+        v2: ['홍보하다', '가입하다', '게시판', '회식', '회비', '설명회', '신입 회원', '환영회', '인간관계', '공동체 의식', '관계있다', '모집하다', '요청하다', '참석하다', '결정하다'],
+        grammars: [
+          { name: '-(느)ㄴ다고/다고 하다', easy: '다른 사람에게 들은 사실(평서문)을 그대로 옮겨 말할 때 써요.', form: '동사(받침O -는다고 / 받침X,ㄹ -ㄴ다고), 형용사 -다고, 명사 -(이)라고', ex: ['안나 씨가 경복궁이 멋있다고 했어요.', '유미 씨는 경제학 공부가 어렵다고 했다.', '제임스 씨가 한국 문학을 수강한다고 들었어요.'], diff: ['-(느)ㄴ다고 하다 vs 직접 인용("...")', '직접 인용은 말한 그대로, 간접 인용은 시제와 대명사(나→자기/저)를 바꿔서 전달해요.'] },
+          { name: '-고 나서', easy: '앞의 행동을 완전히 끝낸 다음에 뒤의 행동을 할 때 써요.', form: '동사 + -고 나서 (앞에 -았/었-, -겠- 불가!)', ex: ['밥을 먹고 나서 도서관에 갈 거예요.', '과제를 하고 나서 동아리 환영회에 갔어요.', '수업이 끝나고 나서 집으로 갔어요.'], diff: ['-고 나서 vs -아/어서', '-고 나서는 앞뒤 행동이 별개(밥 먹기→도서관), -아/어서는 앞 행동의 상태가 뒤로 이어짐(만나서 밥 먹기).'] },
+          { name: '-지 그래요?', easy: '상대방의 고민이나 상황을 듣고 가볍게 권유·추천할 때 써요.', form: '동사 + -지 그래요? (반말: -지 그래?)', ex: ['배가 계속 아프면 병원에 가지 그래요?', '사진을 좋아하면 사진 동아리에 가입하지 그래요?', '피곤하면 집에 가서 쉬지 그래요?'], diff: ['-지 그래요? vs -(으)세요', '-(으)세요는 직접 지시·부탁, -지 그래요?는 “~하는 게 어때요?”처럼 부드러운 조언·제안이에요.'] },
+          { name: 'N에 대해(서)', easy: '이야기, 공부, 발표, 관심의 주제(대상)를 말할 때 써요.', form: '명사 + 에 대해(서) / 뒤에 명사가 오면 -에 대한 N', ex: ['동아리 활동에 대해서 이야기하고 있어요.', '한국 역사에 대해 발표하려고 해요.', '환경오염에 대한 관심이 많아졌어요.'], diff: ['N에 대해(서) vs N을/를', '‘한국 역사를 공부해요’보다 ‘한국 역사에 대해 공부해요’가 그 주제와 관련된 여러 내용을 깊이 다룬다는 느낌이에요.'] }
+        ]
+      },
+      {
+        unit: '2과', title: '적성과 진로',
+        v1: ['적성검사', '직장', '기업', '진로', '공무원', '미용사', '패션 감각이 있다', '이해가 빠르다', '책임감이 강하다', '경험이 많다', '적성에 맞다', '지원하다', '등록하다', '뛰어나다', '꼼꼼하다'],
+        v2: ['면접', '과목', '장학금', '학과', '기말고사', '승진', '대학에 붙다', '근무를 하다', '사람을 구하다', '진로를 정하다', '면허증을 따다', '지나치다', '전공하다', '활기차다', '떨어지다'],
+        grammars: [
+          { name: '-(으)ㄹ 뿐(이다), N뿐(이다)', easy: '‘그냥 그것만 그렇고 다른 건 아니에요’라고 겸손하게 말하거나 오해를 풀 때 써요.', form: '동사/형용사 -(으)ㄹ 뿐이다, 명사 뿐이다 (뒤에 일반 동사 불가!)', ex: ['말하기를 좋아할 뿐이에요. 잘하는 건 아니에요.', '대학에 지원했을 뿐 아직 합격 여부는 몰라요.', '힘들 때 이야기할 수 있는 사람은 친구뿐이에요.'], diff: ['N뿐 vs N만 (단골 오류!)', '‘커피만 마셔요’(O) / ‘커피뿐 마셔요’(X). ‘뿐’ 뒤에는 무조건 ‘이다’만 올 수 있어요!'] },
+          { name: '-아/어 보니까', easy: '직접 경험해 보기 전에는 몰랐는데, 해 보고 나서 새로 알게 된 사실을 말해요.', form: '동사 + -아/어 보니까 (형용사·있다/없다 불가)', ex: ['경영학을 전공해 보니까 적성에 맞는 것 같아요.', '한국에서 살아 보니까 교통이 아주 편리해요.', '비빔밥을 만들어 보니까 생각보다 복잡했어요.'], diff: ['-아/어 보니까 vs -(으)니까 / -아/어서', '-(으)니까는 단순 이유, -아/어 보니까는 반드시 ‘직접 시도한 후의 깨달음·발견’이 담겨요.'] },
+          { name: '-냐고 하다/묻다', easy: '다른 사람이 질문한 내용을 전달할 때 써요.', form: '구어에서는 동사·형용사 모두 -냐고로 통일! 명사 -(이)냐고, 과거 -았/었냐고', ex: ['사장님이 주말에도 일할 수 있냐고 물어봤어요.', '엄마가 밥은 잘 먹고 다니냐고 물어보세요.', '입학에 필요한 서류가 뭐냐고 물어보세요.'], diff: ['직접 질문 → 간접 의문문 주의점', '“너 어디 가?” → “저(나)한테 어디 가냐고 했어요.” (너 → 저/나 대명사 전환 필수!)'] },
+          { name: '-기 바라다', easy: '편지, 인사, 공지문에서 정중하게 응원하거나 공식적으로 부탁할 때 써요.', form: '동사/일부 형용사(건강하다, 행복하다) + -기 바랍니다 (바래요 X!)', ex: ['올해 소망하는 일이 다 이루어지기 바랍니다.', '면접을 꼭 잘 보기 바라요.', '모두 안전벨트를 착용해 주시기 바랍니다.'], diff: ['-기 바라다 vs -고 싶다 / -(으)면 좋겠다', '-고 싶다는 ‘나’의 희망, -기 바하다는 ‘다른 사람’을 향한 정중한 응원·공식 부탁에 써요.'] }
+        ]
+      },
+      {
+        unit: '3과', title: '방 구하기',
+        v1: ['기숙사', '하숙집', '원룸', '오피스텔', '고시원', '주택', '편의 시설', '전망', '방값', '주변 환경', '월세', '보증금', '부동산', '관리비', '공공요금'],
+        v2: ['거실', '독실/독방', '욕실', '2인 1실', '현관', '침실', '온수가 나오다', '창문이 열리다', '난방이 되다', '하수구가 막히다', '보일러', '세면대', '개수대', '변기', '욕조'],
+        grammars: [
+          { name: '-(으)라고 하다', easy: '다른 사람이 한 명령이나 요청을 전달할 때 써요.', form: '동사 -(으)라고 하다 / -지 말라고 하다 / -아/어 주다 → -아/어 달라고 하다(화자) vs 주라고 하다(제3자)', ex: ['엄마가 오늘 집에 일찍 오라고 하셨어요.', '집주인한테 보일러를 빨리 고쳐 달라고 했어요.', '부모님이 다시 기숙사로 돌아가라고 하셨어요.'], diff: ['달라고 하다 vs 주라고 하다', '“나한테 물 주세요” → 물을 달라고 해요. / “강아지한테 물 주세요” → 강아지에게 물을 주라고 해요.'] },
+          { name: '-(으)ㄴ/는 편이다', easy: '딱 잘라 말하지 않고 ‘대체로 ~한 쪽에 가까워요’라고 부드럽게 말할 때 써요.', form: '동사 -는 편이다, 형용사 -(으)ㄴ 편이다 (과거 -었-, -겠- 불가)', ex: ['기숙사 방이 좀 좁은 편이에요.', '서울은 다른 도시보다 물가가 비싼 편이다.', '저는 밥을 좀 빨리 먹는 편이어서요.'], diff: ['-(으)ㄴ/는 편이다 vs 그냥 형용사', '‘방이 좁아요’보다 ‘방이 좁은 편이에요’가 덜 단정적이고 자연스러운 한국어 표현이에요.'] },
+          { name: '-기는 하다', easy: '앞의 내용을 일단 ‘네, 맞아요’ 하고 인정한 뒤, 뒤에 ‘하지만 ~’ 하고 반대 생각을 말해요.', form: '동사/형용사 -기는 하다 (과거형은 뒤의 ‘하다’에: 보기는 했어요! 구어: -긴 하다)', ex: ['방이 좁기는 하지만 학교에서 가까워요.', '한국 음식이 좀 맵기는 한데 맛있어요.', '그 영화를 보기는 했는데 기억이 잘 안 나요.'], diff: ['-기는 하지만 vs -지만', '-지만은 단순 대조, -기는 하지만은 상대의 말이나 사실을 한 번 인정해 준 뒤 내 의견을 말해요.'] },
+          { name: 'A-아/어 보이다', easy: '100% 확실하진 않지만 눈으로 직접 보고 ‘~인 것 같아요’라고 느낌을 말해요.', form: '형용사 + -아/어 보이다 (동사 불가! 불규칙: 바빠 보이다, 매워 보이다, 나아 보이다)', ex: ['오늘 얼굴이 좀 피곤해 보여요.', '방이 넓고 깨끗해 보이네요.', '새로 산 가방이 아주 비싸 보여요.'], diff: ['-아/어 보이다 vs -(으)ㄴ/는 것 같다', '-아/어 보이다는 ‘눈으로 본 겉모습의 느낌(형용사만)’, -(으)ㄴ/는 것 같다는 모든 추측에 써요.'] }
+        ]
+      },
+      {
+        unit: '4과', title: '현대인의 여가 활동',
+        v1: ['공연을 관람하다', '캠핑을 하다', '바둑을 두다', '조립을 하다', '봉사활동을 하다', '악기를 연주하다', '요가를 하다', '암벽등반을 하다', '촬영을 하다', '정신이 맑아지다', '기분이 상쾌해지다', '삶이 여유롭다', '신이 나다', '스트레스가 해소되다', '정신없다', '한가하다', '풍부하다', '즐기다', '불만족스럽다'],
+        v2: ['수다를 떨다', '보람을 느끼다', '휴식을 하다', '일상에서 벗어나다', '집중을 하다', '스트레스를 해소하다', '취미생활을 하다', '동호회에 가입하다', '여가활동을 하다', '모임에 참여하다', '여유', '특기', '피로', '힘', '취향'],
+        grammars: [
+          { name: '-아서/어서 그런지', easy: '정확하진 않지만 ‘아마 앞의 이유 때문인 것 같아요’라고 부드럽게 추측할 때 써요.', form: '동사/형용사 -아서/어서 그런지, 명사 -(이)라서 그런지 (줄임: -아서/어서인지)', ex: ['요즘 시험 때문에 바빠서 그런지 피곤해 보여요.', '1층이라서 그런지 다른 집보다 월세가 싸요.', '어제 오래 걸어서 그런지 다리가 아파요.'], diff: ['-아서/어서 그런지 vs -아서/어서', '-아서/어서는 확실한 이유, -아서/어서 그런지는 ‘확실하진 않지만 아마 ~해서 그런가 봐요’라는 추측이에요.'] },
+          { name: '-거든요', easy: '상대방이 모르는 이유나 배경을 친절하게 설명해 줄 때 써요. (구어 전용!)', form: '동사/형용사 -거든요, 명사 -(이)거든요 (문어·글쓰기 X)', ex: ['회사에 일찍 오네요? — 네, 회사 근처에 살거든요.', '왜 약속에 늦었어요? — 미안해요, 늦잠을 잤거든요.', '동호회에 가입해 보세요. 한국 친구를 사귈 수 있거든요.'], diff: ['-거든요 vs -잖아요 (11과 예고)', '-거든요는 ‘상대가 모르는 이유’를 알려줄 때, -잖아요는 ‘상대도 이미 아는 사실’을 확인할 때 써요.'] },
+          { name: '-자고 하다', easy: '다른 사람이 ‘같이 ~합시다’라고 제안·권유한 내용을 전달할 때 써요.', form: '동사 + -자고 하다 / 부정: -지 말자고 하다', ex: ['왕량 씨가 주말에 등산을 가자고 했어요.', '비가 오니까 등산을 가지 말자고 제안했어요.', '친구가 점심을 같이 먹자고 했는데 바빠서 거절했어요.'], diff: ['-(으)라고 하다 vs -자고 하다', '-(으)라고 하다는 ‘상대에게 시킴(명령)’, -자고 하다는 ‘같이 하자고 제안(청유)’이에요.'] },
+          { name: '-기만 하다', easy: '다른 건 안 하고 오직 한 가지 행동만 계속할 때, 또는 ‘그것만 하면 충분해요’(-기만 하면 되다)에 써요.', form: '동사 + -기만 하다 (형용사 + -기만 하다: 상태 강조)', ex: ['주말에는 외출하지 않고 집에서 자기만 해요.', '동호회에 가입하려면 신청서를 내기만 하면 돼요.', '동생이 공부하지 않고 게임만(놀기만) 해요.'], diff: ['-기만 하다 vs -(으)ㄹ 뿐이다', '-기만 하다는 한 가지 행동의 ‘반복·지속’ 강조, -(으)ㄹ 뿐이다는 ‘단지 그것만(겸손·한정)’ 뉘앙스예요.'] }
+        ]
+      },
+      {
+        unit: '5과', title: '음식과 요리',
+        v1: ['구이', '찜', '튀김', '찌개', '탕', '전', '잼을 바르다', '후추를 뿌리다', '초장을 찍다', '쌈을 싸다', '간장을 넣다', '달콤하다', '신선하다', '새콤하다', '짭짤하다', '매콤하다'],
+        v2: ['굽다', '삶다', '부치다', '찌다', '끓이다', '볶다', '껍질을 까다', '재료를 다듬다', '손질하다', '육수를 끓이다', '찬물에 불리다', '소금을 넣다', '무치다', '데치다', '반죽하다', '다지다', '썰다'],
+        grammars: [
+          { name: '-더니 / -았/었더니', easy: '과거에 보고 겪은 일 뒤에 이어진 변화나 결과를 말해요.', form: '2·3인칭 주어: -더니 / 1인칭(내가) 주어: -았/었더니', ex: ['어제는 아주 쌀쌀하더니 오늘은 덥네요.', '동생이 전화를 받더니 바로 나갔어요.', '내가 부산에 가 봤더니 구경할 게 많았어요.'], diff: ['-더니 vs -았/었더니 (핵심!)', '주어가 ‘나(1인칭)’이면 무조건 -았/었더니, 남(2·3인칭)이나 날씨면 -더니를 써요.'] },
+          { name: '-(는)군요', easy: '방금 새로 알게 된 사실에 대해 ‘아, 그렇구나!’ 하고 감탄·놀람을 표현해요.', form: '동사 -는군요, 형용사 -군요, 과거 -았/었군요, 명사 -(이)군요', ex: ['빙빙 씨는 요리하는 것을 아주 좋아하는군요!', '실제로 보니까 TV보다 훨씬 예쁘군요.', '어릴 때 공부를 무척 잘했군요.'], diff: ['-(는)군요 vs -네요', '-네요는 내가 직접 보고 느낀 즉각적 감탄, -(는)군요는 남의 말을 듣거나 확인해서 새로 알게 된 사실에 많이 써요.'] },
+          { name: '-거든', easy: '‘만약 ~하면 ~하세요’처럼 조건을 말하고 뒤에 명령·제안·부탁을 할 때 써요.', form: '동사/형용사 -거든 + (뒤에 명령/청유/부탁/미래)', ex: ['집 근처 역에 도착하거든 바로 전화하세요.', '국이 싱겁거든 소금을 더 넣어 보세요.', '피로가 풀리거든 다시 출발합시다.'], diff: ['-거든 vs -(으)면', '-(으)면은 모든 문장에 가능하지만, -거든은 뒤에 반드시 ‘명령·제안·부탁·미래 의지’만 와요 (과거 X).'] },
+          { name: '-아/어 놓다(두다)', easy: '미리 준비해 두거나, 행동한 결과가 그대로 유지될 때 써요.', form: '동사 + -아/어 놓다 / -아/어 두다', ex: ['요리하기 전에 재료를 미리 썰어 놓으세요.', '추운데 왜 창문을 열어 놓았어요?', '연휴라서 기차표를 미리 예매해 두었어요.'], diff: ['-아/어 놓다 vs -아/어 있다 (10과 비교)', '-아/어 놓다는 타동사(내가 미리 창문을 열어 놓다), -아/어 있다는 자동사(창문이 열려 있다)에 써요.'] }
+        ]
+      },
+      {
+        unit: '6과', title: '쇼핑',
+        v1: ['치수가 크다/작다', '굽이 높다/낮다', '통이 좁다/넓다', '소매가 길다/짧다', '딱 맞다', '꽉 끼다', '가격 표시', '일시불', '할부', '상품', '할인 기간', '결제', '소비하다', '진행하다', '지불하다', '구매하다'],
+        v2: ['택배', '고객 정보', '고객 센터', '주문 번호', '휴대전화기 결제', '인터넷 쇼핑몰', '배송비', '상품 불량', '교환', '반품 처리', '배송 조회', '구매 내역', '신청서를 접수하다', '(불)가능하다', '이유에 해당되다', '계좌로 입금되다'],
+        grammars: [
+          { name: '-느라고', easy: '앞의 행동을 하느라 시간이 걸려서 뒤의 부정적인 결과(못 했다, 늦었다, 피곤하다)가 생겼어요.', form: '동사 + -느라고 (앞에 -았/었-, 부정 X, 앞뒤 주어 일치 필수! 구어: -느라)', ex: ['발표 준비하느라고 주말에 쉬지 못했어요.', '어젯밤에 글을 쓰느라고 잠을 못 잤어요.', '동생을 돌보느라고 모임에 못 나갔어요.'], diff: ['-느라고 vs -아서/어서', '-느라고는 ‘내가 의도적으로 한 행동’ 때문에 생긴 부정적 결과에만 써요 (비 오느라고 X).'] },
+          { name: '-(으)ㄹ 리가 없다', easy: '‘절대 그럴 가능성이 없어요!’라고 강하게 부정·추측할 때 써요.', form: '동사/형용사 -(으)ㄹ 리가 없다, 과거 -았/었을 리가 없다', ex: ['영희 씨가 원피스를 샀대요. — 그럴 리가 없어요.', '4월인데 눈이 올 리가 없어요.', '남대문 시장 물건이 비쌀 리가 없어요.'], diff: ['-(으)ㄹ 리가 없다 vs -(으)ㄹ 수 없다', '-(으)ㄹ 수 없다는 능력·상황상 불가능, -(으)ㄹ 리가 없다는 ‘말도 안 돼, 절대 아닐 거야’라는 강한 추측이에요.'] },
+          { name: 'N와/과 달리', easy: '앞의 명사와 비교해서 ‘N하고 다르게’라고 대조할 때 써요.', form: '명사(받침O 과 달리 / 받침X 와 달리)', ex: ['일본은 한국과 달리 교통비가 비싼 편이에요.', '전통 시장은 백화점과 달리 물건 값이 싸요.', '예상과 달리 배송이 매우 느렸어요.'], diff: ['N와/과 달리 vs N보다', 'N보다는 정도 비교(더 크다/싸다), N와/과 달리는 성질이나 사실이 서로 다름을 강조해요.'] },
+          { name: '-아도/어도', easy: '‘아무리 ~한다고 해도 상관없이’라는 가정·양보를 나타내요.', form: '동사/형용사 -아도/어도 (강조 부사 ‘아무리’와 찰떡궁합!)', ex: ['나는 아무리 바빠도 아침밥은 꼭 먹어요.', '이 책은 몇 번을 읽어도 무슨 말인지 모르겠어요.', '김치가 아무리 매워도 먹을 거예요.'], diff: ['-아도/어도 vs -지만', '-지만은 단순 대조, -아도/어도는 앞의 조건을 인정해도 뒤의 결과가 바뀌지 않음을 강조해요.'] }
+        ]
+      },
+      {
+        unit: '7과', title: '고장과 수리',
+        v1: ['가전제품', '사용설명서', '서비스 센터', '수리 기사', '모델명', '전원 플러그', '배수가 안 되다', '탈수가 안 되다', '식품이 상하다', '화면이 안 뜨다', '시끄러운 소리가 나다', '종이가 찢어지다', '전원이 안 들어오다', '번호표를 뽑다', '영수증을 가져오다', '작동을 안 하다'],
+        v2: ['인쇄', '노트북', '프린터', '자판', '버튼', '먼지통', '종이가 걸리다', '액정이 깨지다', '화면이 떨리다', '전화가 끊기다', '충전이 안 되다', '수리를 하다/받다', '환불이 가능하다', '수리 기간이 오래 걸리다', '비용이 들다', '배터리를 끼우다'],
+        grammars: [
+          { name: '-(으)ㄹ지도 모르다', easy: '‘혹시 ~할 수도 있어요’라고 불확실한 가능성을 부드럽게 추측해요.', form: '동사/형용사 -(으)ㄹ지도 모르다, 과거 -았/었을지도 모르다', ex: ['수리가 조금 오래 걸릴지도 몰라요.', '저녁에는 추울지도 모르니까 따뜻하게 입으세요.', '연휴라서 표가 다 팔렸을지도 몰라요.'], diff: ['-(으)ㄹ지도 모르다 vs -(으)ㄹ 것 같다', '-(으)ㄹ 것 같다는 근거가 있어 꽤 확실한 추측, -(으)ㄹ지도 모르다는 50% 미만의 조심스러운 추측이에요.'] },
+          { name: '피동사 (-이/히/리/기-)', easy: '주어가 자기 의지가 아니라 저절로 되거나 남의 힘에 의해 당할 때 써요.', form: '보다→보이다, 듣다→들리다, 막다→막히다, 끊다→끊기다 (사전 탭 정리표 참고!)', ex: ['통화할 때 상대방 목소리가 안 들려요.', '세탁기 배수구가 막혔어요.', '프린터에 종이가 걸려서 인쇄가 안 돼요.'], diff: ['능동사 vs 피동사', '내가 문을 닫았어요(능동) ↔ 문이 저절로 닫혔어요(피동). 조사(을/를 → 이/가) 변화 주의!'] },
+          { name: '-던', easy: '과거에 여러 번 반복했던 일(습관)이나, 하다가 끝나지 않고 중단된 일을 꾸며줘요.', form: '동사 + -던 N (예: 먹던 밥 = 먹다 남긴 밥)', ex: ['어제까지 잘 돌아가던 세탁기가 멈췄어요.', '고등학교 때 입던 옷인데 지금 너무 작아요.', '내가 마시던 물이 있는데 괜찮아요?'], diff: ['-던 vs -(으)ㄴ / -았/었던 (10과 비교)', '‘마신 물’(다 마심) ↔ ‘마시던 물’(마시다 남김). 완료 여부가 핵심이에요!'] },
+          { name: '-(으)ㄹ 텐데', easy: '‘아마 ~할 것 같은데 (그래서 ~하세요/걱정이에요)’라고 추측하며 뒤 문장의 배경을 깔아줘요.', form: '동사/형용사 -(으)ㄹ 텐데, 과거 -았/었을 텐데', ex: ['조금 이따가 저녁 먹을 텐데 다음에 먹자.', '종일 일이 많아서 피곤할 텐데 일찍 쉬어요.', '벌써 도착했을 텐데 아직 연락이 없네요.'], diff: ['-(으)ㄹ 텐데 vs -(으)ㄹ 테니까', '-(으)ㄹ 테니까는 주로 나의 의지(제가 할 테니까), -(으)ㄹ 텐데는 상대/상황에 대한 추측+걱정·제안이에요.'] }
+        ]
+      },
+      {
+        unit: '8과', title: '날씨와 여행',
+        v1: ['폭염', '더위', '추위', '폭설', '미세먼지', '폭우', '함박눈이 내리다', '안개가 끼다', '홍수가 나다', '가뭄이 들다', '지진이 나다', '포근하다', '화창하다', '무덥다', '쌀쌀하다', '선선하다', '습하다', '일기예보', '환절기'],
+        v2: ['가족 여행', '도보 여행', '패키지여행', '당일 여행', '크루즈 여행', '신혼여행', '비수기', '성수기', '장마철', '휴가철', '피서지', '포함되다', '연착되다', '저렴하다', '파격적이다', '경유하다', '조식/석식', '항공권'],
+        grammars: [
+          { name: '-대요/냬요/래요/재요', easy: '1~4과에서 배운 간접화법(-다고/냐고/라고/자고 해요)을 말할 때 짧게 줄인 표현이에요.', form: '-다고 해요→-대요 / -냐고 해요→-냬요 / -라고 해요→-래요 / -자고 해요→-재요', ex: ['오늘 오후에 비가 온대요.', '친구가 여행 어디로 갈 거냬요.', '엄마가 미세먼지가 심하니까 나가지 말래요.', '친구가 주말에 남이섬에 가재요.'], diff: ['간접화법 기본형 vs 축약형', '글쓰기·발표에서는 기본형(-다고 합니다), 일상 대화에서는 축약형(-대요)을 훨씬 많이 써요.'] },
+          { name: '-(으)ㄴ/는데도', easy: '실제로 일어난 사실과 정반대되는 예상 밖의 결과가 나올 때 써요.', form: '동사 -는데도, 형용사 -(으)ㄴ데도 (현재·과거 사실만! 미래 -겠- 불가)', ex: ['폭우가 내리는데도 축구 경기를 하고 있어요.', '날씨가 쌀쌀한데도 얇은 옷을 입은 사람이 많아요.', '휴가철인데도 관광지에 사람이 별로 없어요.'], diff: ['-(으)ㄴ/는데도 vs -더라도 / -아도', '-(으)ㄴ/는데도는 ‘실제 일어난 사실’에만! 아직 안 일어난 ‘가정’에는 -아도/-더라도를 써요.'] },
+          { name: '-(느)ㄴ다면서요?', easy: '다른 사람에게 들어서 이미 알고 있는 내용을 상대방에게 ‘진짜예요?’ 하고 확인할 때 써요.', form: '동사 -(느)ㄴ다면서요?, 형용사 -다면서요?, 명사 -(이)라면서요? (구어 전용)', ex: ['여행을 자주 간다면서요?', '고향이 유명한 관광지라면서요?', '어제 안개 때문에 비행기가 연착됐다면서요?'], diff: ['-(느)ㄴ다면서요? vs -지요?', '-지요?는 내가 원래 아는 사실 확인, -다면서요?는 ‘남에게 들은 소문/정보’를 본인에게 확인할 때 써요.'] },
+          { name: 'N(이)라도', easy: '가장 좋은 건 없지만, ‘그거라도 괜찮아요(차선책)’를 선택하거나 제안할 때 써요.', form: '명사(받침O 이라도 / 받침X 라도)', ex: ['3시 표가 매진이면 4시 표라도 예약해 주세요.', '밥이 없는데 라면이라도 끓여 줄까요?', '해외여행이 어려우면 국내여행이라도 가세요.'], diff: ['N(이)라도 vs N도', 'N도는 단순 포함(라면도), N(이)라도는 ‘최선은 아니지만 아쉬운 대로 이것을 선택함’을 나타내요.'] }
+        ]
+      },
+      {
+        unit: '9과', title: '운동과 건강',
+        v1: ['정형외과', '피부과', '신경정신과', '변비', '소화불량', '감기몸살', '불면증', '상처', '알레르기', '독감에 걸리다', '어깨가 결리다', '얼굴이 붓다', '다리가 저리다', '체하다', '삐다', '설사하다', '데다'],
+        v2: ['비타민', '유산소운동', '보양식', '근력운동', '인스턴트식품', '건강검진', '피로가 쌓이다', '체력을 기르다', '약을 복용하다', '체중이 줄다/늘다', '영양을 보충하다', '우울증', '어지럼증', '시력', '피로 회복'],
+        grammars: [
+          { name: '-아야/어야', easy: '‘반드시 앞의 조건이 있어야만 뒤의 일이 가능해요’(필수 조건)를 말할 때 써요.', form: '동사/형용사 -아야/어야 (뒤에 주로 -(으)ㄹ 수 있다/가능하다)', ex: ['영수증이 있어야 교환이나 반품이 가능해요.', '음식을 골고루 먹어야 몸이 튼튼해져요.', '먼저 서류를 준비해야 대학에 지원할 수 있어요.'], diff: ['-아야/어야 vs -(으)면', '-(으)면은 일반 조건, -아야/어야는 ‘그 조건이 없으면 절대 안 됨(필수 조건)’을 강하게 강조해요.'] },
+          { name: '-는 바람에', easy: '예상치 못한 갑작스러운 일 때문에 안 좋은 결과가 생겼을 때 써요.', form: '동사 + -는 바람에 (과거 -었- 결합 불가! 뒤에 주로 부정적 과거 결과)', ex: ['아침에 늦게 일어나는 바람에 지각했어요.', '갑자기 폭우가 쏟아지는 바람에 등산을 못 갔어요.', '달리다가 넘어지는 바람에 다리를 삐었어요.'], diff: ['-는 바람에 vs -느라고', '-느라고는 ‘내가 의도적으로 한 일’ 때문, -는 바람에는 ‘갑작스럽고 의도치 않은 사건’ 때문이에요.'] },
+          { name: '-(느)ㄴ다면 / -다면', easy: '현실과 다르거나 일어날 가능성이 적은 일을 ‘만약 ~한다면’ 하고 상상·가정할 때 써요.', form: '동사 -(느)ㄴ다면, 형용사 -다면, 명사 -(이)라면', ex: ['갑자기 큰 돈이 생긴다면 어디에 쓰겠어요?', '만약 복권에 당첨된다면 세계여행을 하고 싶어요.', '지금이 여름이라면 참 좋을 텐데.'], diff: ['-다면 vs -(으)면', '-(으)면은 현실적 조건(내일 비가 오면), -다면은 가능성이 낮거나 현실과 반대되는 강한 가정이에요.'] },
+          { name: '-(으)ㄹ까 봐', easy: '‘혹시 ~할까 봐 걱정돼서’ 앞의 일을 미리 조심하거나 준비할 때 써요.', form: '동사/형용사 -(으)ㄹ까 봐 (뒤에 대비 행동이나 ‘걱정이다’)', ex: ['시험에 떨어질까 봐 열심히 공부했어요.', '감기에 걸릴까 봐 항상 마스크를 써요.', '신발이 작을까 봐 한 사이즈 크게 주문했어요.'], diff: ['-(으)ㄹ까 봐 vs -(으)ㄹ지도 몰라서', '둘 다 추측이지만, -(으)ㄹ까 봐는 ‘안 좋은 일이 생길까 봐 걱정·우려하는 마음’이 핵심이에요.'] }
+        ]
+      },
+      {
+        unit: '10과', title: '공공기관과 공공질서',
+        v1: ['인터넷뱅킹', '도장', '계좌 번호', '노약자석', '외국인등록증', '비밀번호', '현금카드를 발급받다', '영화를 상영하다', '주민등록번호를 입력하다', '큰소리로 떠들다', '새치기를 하다', '거래하다', '작성하다', '분실되다', '방해되다', '양보하다'],
+        v2: ['우체국창구', '도서 반납함', '출입국 관리사무소', '비자 연장 신청서', '주민 센터', '상자에 포장하다', '저울에 올리다', '책이 연체되다', '비자가 만료되다', '항공편으로 보내다', '깨지다', '검색하다', '대출하다', '재발급 받다', '납입하다'],
+        grammars: [
+          { name: '-아/어 있다', easy: '어떤 동작이 끝난 뒤 그 상태가 그대로 유지되고 있을 때 써요.', form: '자동사·피동사 + -아/어 있다 (앉아 있다, 서 있다, 열려 있다, 꺼져 있다)', ex: ['교실 벽에 시계가 걸려 있어요.', '창문이 열려 있어서 추운 것 같아요.', '선물 상자에 사탕이 가득 들어 있었어요.'], diff: ['-아/어 있다 vs -고 있다 / -아/어 놓다', '-고 있다는 동작 진행 중(문을 열고 있다), -아/어 있다는 끝난 상태 유지(문이 열려 있다).'] },
+          { name: '-았던/었던', easy: '과거에 완전히 끝났거나(단절), 한 번 경험했던 일을 회상하며 명사를 꾸며줘요.', form: '동사/형용사 -았던/었던 N', ex: ['저번에 대출했던 책인데 지금 없네요.', '작년 생일에 샀던 옷을 오랜만에 입었어요.', '지난주에 부쳤던 편지가 다시 돌아왔어요.'], diff: ['-았던/었던 vs -던 (7과 비교)', '‘먹던 빵’(먹다 남김/반복) ↔ ‘먹었던 빵’(과거에 이미 다 먹어 끝난 경험 회상).'] },
+          { name: '-(으)ㄹ 뻔하다', easy: '아슬아슬하게 ‘큰일 날 뻔했는데 다행히 안 일어났다!’를 말할 때 써요.', form: '동사 + -(으)ㄹ 뻔했다 (항상 과거형 ‘뻔했다’로 사용!)', ex: ['늦잠을 자서 첫 비행기를 못 탈 뻔했어요.', '계단을 내려오다가 넘어질 뻔했어요.', '조금만 늦었으면 비자 기간이 지날 뻔했어요.'], diff: ['-(으)ㄹ 뻔했다 주의점', '실제로 일어나지 않은 일에만 써요! 또한 ‘넘어졌을 뻔했다’(X) → ‘넘어질 뻔했다’(O).'] },
+          { name: '아무 + N + 도 (+ 부정)', easy: '‘하나도, 전혀’라는 뜻으로 특정하지 않은 전체를 강하게 부정해요.', form: '아무 계획도 없다 / 아무도(사람) / 아무것도(사물) / 아무 데도(장소)', ex: ['이번 크리스마스에 아직 아무 계획도 없어요.', '교실에 일찍 왔더니 아무도 없었어요.', '배탈이 나서 아무것도 못 먹었어요.'], diff: ['아무 + N + 도 vs 아무 + N + 나', '‘아무것도 안 먹어요’(부정) ↔ ‘아무거나 다 잘 먹어요’(긍정·선택 상관없음).'] }
+        ]
+      },
+      {
+        unit: '11과', title: '명절과 방문',
+        v1: ['설날', '추석', '정월 대보름', '떡국', '송편', '부럼', '덕담을 하다', '절을 하다', '복을 기원하다', '보답하다', '풍성하다', '혼잡하다', '세배를 하다', '성묘를 하다', '고향으로 내려가다', '차례를 지내다'],
+        v2: ['초대를 받다', '손님을 맞이하다', '손님을 배웅하다', '방이 깔끔하다', '음식을 권하다', '집에 들어서다', '민속놀이', '놀 거리/볼거리/먹을거리', '문화 행사', '음식을 차리다', '신경을 쓰다', '이야기를 나누다'],
+        grammars: [
+          { name: '-잖아요', easy: '‘당신도 이미 알고 있잖아요!’ 하고 상대가 아는 사실을 환기하거나 확인할 때 써요.', form: '동사/형용사 -잖아요, 명사 -(이)잖아요 (윗사람에게는 가급적 사용 자제)', ex: ['명절에 고향에 간다고 했잖아요. 잊었어요?', '여름에는 비가 많이 오잖아요.', '이사벨은 스페인 사람이잖아요.'], diff: ['-잖아요 vs -거든요 (4과 비교)', '상대도 알면 ‘-잖아요’, 상대가 모르면 ‘-거든요’! (예: “왜 안 왔어?” → 미리 말했으면 “아프다고 했잖아요”, 처음 말하면 “어제 아팠거든요”.)'] },
+          { name: '-는 데', easy: '‘~하는 것/일에 (좋다, 도움이 되다, 시간이 걸리다, 돈이 들다)’를 말할 때 써요.', form: '동사 + -는 데 (띄어쓰기 필수! 뒤에 좋다/도움이 되다/걸리다/들다)', ex: ['걷는 것이 건강을 지키는 데 좋아요.', '고향에 가는 데 6시간이 걸렸어요.', '책을 읽는 것은 읽기 실력을 기르는 데 도움이 돼요.'], diff: ['-는 데(띄어쓰기) vs -는데(붙여쓰기)', '‘공부하는 데 돈이 들어요’(의존명사 데) ↔ ‘공부하는데 전화가 왔어요’(연결어미 -는데).'] },
+          { name: '사동사 (-이/히/리/기/우/추-)', easy: '주어가 다른 사람이나 대상에게 어떤 행동을 하게 시키거나 도와줄 때 써요.', form: '먹다→먹이다, 입다→입히다, 울다→울리다, 웃다→웃기다, 자다→재우다 (사전 탭 정리표 참고!)', ex: ['엄마가 아이에게 밥을 먹여요.', '누나가 동생을 의자에 앉혀요.', '엄마가 아기를 재우고 있어요.'], diff: ['피동사(7과) vs 사동사(11과)', '피동사는 ‘당함’(문이 열리다), 사동사는 ‘시킴/하게 함’(아기를 재우다). 목적어(을/를) 유무로 구분해요!'] },
+          { name: 'N 만에', easy: '어떤 일이 다시 일어나기까지 걸린 시간이나, 끝날 때까지 걸린 기간을 말해요.', form: '시간 명사 + 만에 (예: 1년 만에, 사흘 만에, 10년 만에)', ex: ['1년 만에 고향에 가요.', '인터넷으로 주문한 책이 사흘 만에 왔어요.', '조깅을 시작한 지 사흘 만에 포기했어요.'], diff: ['N 만에 vs N 동안', '‘3일 동안 공부했어요’(계속한 시간) ↔ ‘3일 만에 끝냈어요’(완료까지 걸린 기간).'] }
+        ]
+      },
+      {
+        unit: '12과', title: '사랑과 결혼',
+        v1: ['사랑스럽다', '세련되다', '차갑다', '촌스럽다', '다정하다', '어른스럽다', '비를 맞다', '몸을 떨다', '땀을 흘리다', '사랑에 빠지다', '정이 들다', '연애하다', '고백하다', '이별하다', '기대다', '통하다'],
+        v2: ['외모', '학력', '사고방식', '지위', '재산', '가정 환경', '관심 분야', '연령', '청혼', '청첩장', '축의금', '신혼부부', '천생연분', '첫눈에 반하다', '소개팅을 하다', '선을 보다', '능력을 갖추다', '맞벌이를 하다'],
+        grammars: [
+          { name: '-(으)ㄴ/는 척하다', easy: '사실은 아닌데 겉으로만 그런 것처럼 거짓으로 꾸밀 때 써요.', form: '동사 -는 척하다(완료: -(으)ㄴ 척하다), 형용사 -(으)ㄴ 척하다, 명사 -인 척하다', ex: ['선생님이 들어오시니까 공부하는 척해요.', '우연히 만났는데 부끄러워서 모른 척했어요.', '안 아픈 척했지만 사실은 많이 아팠어요.'], diff: ['-는 척하다 vs -(으)ㄴ 척하다', '지금 진행 중이면 ‘자는 척해요’, 이미 끝난 일이면 ‘못 본 척했어요’를 써요.'] },
+          { name: '-더라고요', easy: '과거에 내가 직접 보거나 경험해서 알게 된 사실·느낌을 남에게 생생하게 전해요.', form: '동사/형용사 -더라고요 (구어 전용, 1인칭 주어에는 잘 안 씀 — 감정·신체 느낌 제외)', ex: ['직접 가 보니까 역사적인 장소가 정말 많더라고요.', '처음엔 차가워 보였는데 살아 보니까 다정하더라고요.', '친구 결혼식에서 부모님이 많이 우시더라고요.'], diff: ['-더라고요 vs -았/었어요', '-았/었어요는 단순 사실 전달, -더라고요는 ‘내가 직접 눈으로 보고 느꼈는데 ~하더라!’는 생생한 회상이에요.'] },
+          { name: '-(으)면 -(으)ㄹ수록', easy: '앞의 정도가 더 심해질수록 뒤의 결과도 점점 더 커질 때 써요.', form: '동사/형용사 -(으)면 -(으)ㄹ수록 (앞의 -(으)면 생략 가능, 과거 -었- 불가)', ex: ['그 사람은 만나면 만날수록 좋아져요.', '연애 기간이 길면 길수록 말이 잘 통해요.', '날씨가 더우면 더울수록 아이스크림이 잘 팔려요.'], diff: ['-(으)면 -(으)ㄹ수록 주의점', '‘추웠으면 추울수록’(X) → ‘추우면 추울수록’(O). 과거형과 결합하지 않아요!'] },
+          { name: '-(으)ㄴ/는 만큼', easy: '앞의 내용과 비슷한 정도·비율(‘~하는 정도만큼’)을 나타낼 때 써요.', form: '동사 -는 만큼(완료 -(으)ㄴ 만큼), 형용사 -(으)ㄴ 만큼, 명사 + 만큼', ex: ['네가 노력한 만큼 좋은 결과가 있을 거야.', '그 집은 월세가 싼 만큼 시설이 좀 안 좋아요.', '먹을 만큼만 음식을 주문하세요.'], diff: ['-(으)ㄴ/는 만큼 vs -처럼', '-처럼은 단순 비유, -만큼은 ‘양이나 정도가 서로 비례함(100 노력 = 100 결과)’을 강조해요.'] }
+        ]
+      },
+      {
+        unit: '13과', title: '유행',
+        v1: ['파마머리', '캐릭터', '얼굴형', '머리모양', '생머리', '유행어', '유행을 따라 하다', '스타일을 바꾸다', '웨이브가 굵다', '머리를 다듬다', '얼굴이 동그랗다', '샴푸하다', '염색하다', '구입하다', '만족스럽다', '한국적이다'],
+        v2: ['대중가요', '스포츠센터', '컴퓨터게임', '부츠', '마스크팩', '예능 프로그램', '몸을 만들다', '연기가 뛰어나다', '화장이 진하다', '생기를 주다', '표정이 환하다', '눈부시다', '멋지다', '집중되다', '감동적이다', '연출하다'],
+        grammars: [
+          { name: '-나요? / -(으)ㄴ가요?', easy: '상대방에게 부드럽고 정중하게 질문할 때 써요. (공적인 자리나 덜 친한 사이)', form: '동사 -나요?, 형용사 -(으)ㄴ가요?, 명사 -인가요?, 과거 -았/었나요?', ex: ['어학당 수업은 몇 시에 시작하나요?', '요즘 한국에서 어떤 노래가 유행인가요?', '작년 여름에 한국이 많이 더웠나요?'], diff: ['-나요/-(으)ㄴ가요? vs -아요/어요?', '-아요/어요?보다 훨씬 부드럽고 조심스럽게 묻는 느낌을 줘요. (동사에 -은가요 X! 주는가요 X → 주나요 O)'] },
+          { name: 'V-아/어지다 (긴 피동)', easy: '다른 것의 영향을 받아 어떤 상태가 되었을 때 쓰는 ‘긴 형태 피동’이에요.', form: '끄다→꺼지다, 찢다→찢어지다, 짓다→지어지다, 만들다→만들어지다', ex: ['명륜당은 조선시대에 지어졌어요.', '컴퓨터가 고장이 나서 켜지지 않아요.', '요즘 한글이 써진 티셔츠가 유행이에요.'], diff: ['7과 피동(-이/히/리/기-) vs 13과 피동(-아/어지다)', '모든 동사에 -이/히/리/기-가 붙지 않아요. 만들다, 찢다, 켜다, 끄다 등은 -아/어지다를 써요!'] },
+          { name: '-게 하다 (긴 사동)', easy: '다른 사람에게 어떤 행동을 하도록 시키거나 허락할 때 써요.', form: '동사 + -게 하다 (간접적으로 시킬 때 주로 사용)', ex: ['아이를 일찍 자고 일찍 일어나게 하세요.', '수영장에서는 꼭 수영 모자를 쓰게 해요.', '동생에게 휴대폰을 오래 못 하게 했어요.'], diff: ['11과 사동(-이/히/리/기-) vs 13과 사동(-게 하다)', '‘밥을 먹이다’(직접 떠먹여 줌) ↔ ‘밥을 먹게 하다’(스스로 먹도록 시킴).'] },
+          { name: '-아/어 가지고', easy: '구어에서 ‘이유’나 ‘동작의 순서’를 말할 때 ‘-아서/어서’ 대신 아주 자주 써요.', form: '동사 + -아/어 가지고 (형용사는 ‘이유’에만 가능, 순서 X. 구어체: -아/어 갖고)', ex: ['차가 밀려 가지고 약속에 늦었어요.', '유행하는 옷을 사 가지고 생일 선물로 줬어요.', '잠을 못 자 가지고 너무 피곤해요.'], diff: ['-아/어 가지고 vs -아서/어서', '뜻은 거의 같지만, -아/어 가지고는 구어(말하기)에서 훨씬 친근하게 쓰며, ‘해서 가지고’(X) → ‘해 가지고’(O) 주의!'] }
+        ]
+      },
+      {
+        unit: '14과', title: '고민과 상담',
+        v1: ['상담센터', '미술 치료', '상담 전화', '상담사', '심리 치료', '정신 의학과', '속상하다', '실망하다', '예민하다', '긴장되다', '실패하다', '존경스럽다', '땀이 비 오듯이 흐르다', '돈을 물 쓰듯이 쓰다', '피로가 눈 녹듯이 풀리다', '거짓말을 밥 먹듯이 하다'],
+        v2: ['심장이 뛰다', '한숨이 나오다', '정신을 차리다', '심각하다', '어지럽다', '얼굴이 빨개지다', '짜증을 내다', '표정이 어둡다', '조언을 하다', '고민을 털어놓다', '싫증이 나다', '망설이다', '소심하다', '후회되다', '용기를 내다'],
+        grammars: [
+          { name: '-듯이', easy: '앞의 내용과 거의 비슷하게 비유할 때(‘~처럼’) 써요. 관용 표현과 찰떡궁합!', form: '동사/형용사 + -듯이 (과거: -았/었듯이)', ex: ['찜질방에 오니까 피로가 눈 녹듯이 풀리네요.', '겨울이 가고 봄이 오듯이 좋은 날이 올 거예요.', '돈을 물 쓰듯이 쓰면 나중에 후회해요.'], diff: ['-듯이 vs N처럼', '명사 뒤에는 ‘처럼’(물처럼), 동사·형용사 뒤에는 ‘-듯이’(물 쓰듯이)를 써요.'] },
+          { name: '-(으)ㄹ 걸 그랬다', easy: '이미 지나간 일에 대해 ‘아, 그렇게 할 걸…’ 하고 후회할 때 써요.', form: '동사 + -(으)ㄹ 걸 그랬다 / 부정: -지 말 걸 그랬다 (과거 -었- 결합 불가!)', ex: ['어차피 늦을 텐데 조금 더 잘 걸 그랬어요.', '소화가 안 돼요. 저녁을 먹지 말 걸 그랬어요.', '직접 입어 보고 살 걸 그랬어요.'], diff: ['-(으)ㄹ 걸 그랬다 주의점', '‘먹었을 걸 그랬다’(X) → ‘먹을 걸 그랬다’(O). 항상 내 행동에 대한 후회(1인칭)에 써요.'] },
+          { name: '-(으)ㄴ/는 모양이다', easy: '눈으로 본 상황이나 근거를 보고 ‘아마 ~인 것 같아요’라고 추측할 때 써요.', form: '동사 -는 모양이다(과거 -(으)ㄴ 모양이다), 형용사 -(으)ㄴ 모양이다, 명사 -인 모양이다 (1인칭 X)', ex: ['나무가 흔들리는 걸 보니까 바람이 심하게 부는 모양이에요.', '식당 앞에 줄이 긴 걸 보니 음식이 아주 맛있는 모양이에요.', '빙빙 씨가 결석한 걸 보니 많이 아픈 모양이야.'], diff: ['-(으)ㄴ/는 모양이다 vs -나 보다 (16과)', '둘 다 근거 있는 추측으로 거의 비슷해요. 다만 -모양이다가 조금 더 객관적·격식적 느낌이에요.'] },
+          { name: '-(으)ㄹ걸(요)', easy: '확실하진 않지만 내 생각에 ‘아마 ~일 거예요’라고 주관적으로 추측해 답할 때 써요.', form: '동사/형용사 -(으)ㄹ걸요, 명사 -일걸요, 과거 -았/었을걸요 (1인칭 X)', ex: ['퇴근 시간이라서 지금 출발하면 길이 막힐걸요.', '열심히 준비했으니까 틀림없이 합격할걸요.', '이미 출발한 지 5시간이나 지났으니 도착했을걸요.'], diff: ['-(으)ㄹ 걸 그랬다 vs -(으)ㄹ걸요', '‘할 걸 그랬다’는 과거의 후회, ‘할걸요’는 내 생각에 기반한 가벼운 추측이에요!'] }
+        ]
+      },
+      {
+        unit: '15과', title: '대중문화',
+        v1: ['역사 드라마', '힙합 공연', '현대무용', '야외 공연', '현대미술', '코미디 영화', '긴장감이 있다', '가슴이 벅차다', '마음이 무겁다/가볍다', '걱정스럽다', '고통스럽다', '뛰어나다', '통쾌하다', '화려하다', '자유롭다', '시도하다', '출연하다', '완성도'],
+        v2: ['무대', '대사', '공연 장소', '좌석 배치', '작품 해설', '공연 일시', '말할 것도 없다', '감정이 풍부하다', '백문이 불여일견', '접목되다', '추천하다', '골고루 보다', '물품 보관함', '국립 미술관', '관람객', '기념품', '안내 책자'],
+        grammars: [
+          { name: '-지요', easy: '① 이미 아는 사실을 부드럽게 말하거나, ② 정중하게 권유·제안할 때 써요.', form: '동사/형용사 -지요, 명사 -(이)지요 (구어: -죠)', ex: ['호수 공원에서 결혼식을 하면 정말 좋지요.', '바쁘시지 않으면 같이 저녁 식사라도 하시지요.', '그 공연은 정말 감동적이었지요.'], diff: ['-지요? vs -지요.', '끝을 올리면(?) 상대에게 확인, 끝을 내리면(.) 내 의견 동의 구하기나 정중한 권유예요.'] },
+          { name: '-아/어 버리다', easy: '어떤 행동을 완전히 끝내버렸을 때(시원함 또는 아쉬움 감정 포함) 써요.', form: '동사 + -아/어 버리다 (앞에 -었-, -겠-, 부정 ‘안’ 결합 불가!)', ex: ['기분 전환을 하려고 머리를 짧게 잘라 버렸어요.', '옷을 사느라고 용돈을 다 써 버렸어요.', '기차역에 도착했을 때 기차가 떠나 버렸어요.'], diff: ['-아/어 버리다 vs -고 말다 (16과)', '-아/어 버리다는 시원함/아쉬움 모두 가능(숙제를 다 해 버렸다), -고 말다는 의도치 않은 아쉬운 결과나 힘든 성취에 써요.'] },
+          { name: '-도록 하다', easy: '윗사람이 아랫사람에게 부드럽게 지시·권유하거나, 스스로 다짐할 때 써요.', form: '동사 + -도록 하다 (해도록 X → 하도록 O)', ex: ['발표 자료를 미리 검토해 보도록 하세요.', '내일부터는 수업 시간에 일찍 오도록 하세요.', '주말에 공연을 보려면 미리 예매하도록 하세요.'], diff: ['-도록 하세요 vs -(으)세요', '-(으)세요보다 조금 더 공식적이고 부드러운 지시·조언(선생님→학생, 의사→환자)에 많이 써요.'] },
+          { name: 'N에 따라서', easy: '앞의 명사(기준)가 달라지면 뒤의 결과도 함께 달라질 때 써요.', form: '명사 + 에 따라서 (줄임: 에 따라)', ex: ['공연 표의 가격은 좌석 배치에 따라서 달라요.', '날씨에 따라서 여행 일정을 조정할 거예요.', '지역에 따라서 집값 차이가 많이 나요.'], diff: ['N에 따라서 vs N 때문에', 'N 때문에는 원인·이유, N에 따라서는 ‘기준이 변하면 결과도 변함’을 나타내요.'] }
+        ]
+      },
+      {
+        unit: '16과', title: '문화 차이',
+        v1: ['손이 크다', '발이 넓다', '눈이 높다', '코가 높다', '귀가 가렵다', '입에 맞다', '귀를 기울이다', '어깨가 처지다', '손때가 묻다', '입이 귀에 걸리다', '정확하다', '후련하다', '가득하다', '서투르다', '뜨겁다'],
+        v2: ['그릇을 들다', '그릇을 놓다', '숟가락/젓가락을 쥐다', '얼굴을 돌리다', '술을 따르다', '발을 밟다', '코를 비비다', '무릎을 꿇다', '침을 뱉다', '편견', '문화 차이', '인심', '마음껏', '인상적', '태도'],
+        grammars: [
+          { name: '-고 말다', easy: '① 원하지 않았는데 결국 그렇게 되어 버림(아쉬움), ② 힘들게 끝내 이루어 냄을 말해요.', form: '동사 + -고 말았다 (앞에 -었- 불가! 끝냈고 말았다 X → 끝내고 말았다 O)', ex: ['피곤해서 졸다가 결국 8시에 자고 말았어요.', '뛰어갔지만 버스를 놓치고 말았어요.', '열심히 노력해서 결국 목표를 이루고 말았어요.'], diff: ['-고 말다 vs -아/어 버리다', '-고 말다는 앞에 과정(참다가, 뛰어가다가) 끝에 ‘결국’ 일어난 결과에 아주 잘 어울려요.'] },
+          { name: '-나 보다 / -(으)ㄴ가 보다', easy: '어떤 상황이나 힌트를 보고 ‘아마 ~인 것 같아’라고 추측할 때 써요.', form: '동사 -나 보다, 형용사 -(으)ㄴ가 보다, 명사 -인가 보다 (직접 경험엔 불가!)', ex: ['빙빙 씨가 웃는 걸 보니 시험에 합격했나 봐요.', '가게 문이 닫힌 걸 보면 쉬는 날인가 봐요.', '손님이 줄을 서 있는 걸 보니 유명한가 봐요.'], diff: ['-나 보다 vs -아/어 보이다', '-아/어 보이다는 겉모습(형용사만), -나 보다는 동사·형용사·과거 모든 상황에 대한 근거 추측이에요.'] },
+          { name: '-곤 하다', easy: '현재의 습관이나 과거에 자주 반복했던 일을 회상할 때 써요.', form: '동사 + -곤 하다 (과거: -곤 했다, 탔곤 했다 X → 타곤 했다 O. 반복 불가능한 동사 X)', ex: ['특별한 약속이 없으면 공원에서 산책을 하곤 해요.', '어렸을 때 명절에 윷놀이를 하곤 했어요.', '스트레스가 쌓이면 친구들과 수다를 떨곤 해요.'], diff: ['-곤 하다 vs 자주 ~하다', '‘자주 ~하다’보다 과거의 추억을 떠올리거나, 특정 상황(~할 때마다)의 반복 습관을 감성적으로 말해요.'] },
+          { name: '-는 대로 (1)/(2)', easy: '① 어떤 일이 끝나자마자 ‘곧바로(즉시)’, ② ‘다른 사람이 하는 것과 똑같이’ 두 가지 뜻이에요.', form: '동사 -는 대로 (완료: -(으)ㄴ 대로 / 과거 -었-, 부정 ‘안’ 결합 불가!)', ex: ['집에 도착하는 대로 전화하세요. (즉시)', '다른 사람들이 입는 대로 따라 하면 돼요. (똑같이)', '선생님이 가르쳐 준 대로 공부했어요.'], diff: ['-는 대로(1) vs -자마자', '의미는 비슷하지만, -자마자는 과거 사실에도 쓰이고(눕자마자 잤다), -는 대로는 주로 미래·명령·계획에 써요!'] }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 2026-4학기 12주차 전체 세부계획표 (12/2 ~ 2/19)
+    // =========================================================================
+    const DEFAULT_SCHEDULE = [
+      // 1주차
+      { id: 's-1202-1', date: '2026-12-02', week: '1주차', period: '1교시', unit: 'OT', category: '안내', title: '반별 오리엔테이션 (진급 기준·시간표·교재 안내)' },
+      { id: 's-1202-2', date: '2026-12-02', week: '1주차', period: '2교시', unit: '1과', category: '어휘', title: '1과 주제 도입 및 어휘 1 (동아리 종류·활동)', refUnit: '1과', refType: 'v1' },
+      { id: 's-1202-3', date: '2026-12-02', week: '1주차', period: '3~4교시', unit: '1과', category: '문법', title: '1과 문법 1: -(느)ㄴ다고/다고 하다 + 동아리 포스터', refUnit: '1과', refType: 'g', refIdx: 0 },
+
+      { id: 's-1203-1', date: '2026-12-03', week: '1주차', period: '1교시', unit: '1과', category: '문법', title: '1과 문법 2: -고 나서', refUnit: '1과', refType: 'g', refIdx: 1 },
+      { id: 's-1203-2', date: '2026-12-03', week: '1주차', period: '2교시', unit: '1과', category: '어휘', title: '1-2 어휘 & 문법 3: -지 그래요?', refUnit: '1과', refType: 'g', refIdx: 2 },
+      { id: 's-1203-3', date: '2026-12-03', week: '1주차', period: '3~4교시', unit: '1과', category: '기능', title: '1-1 듣기·말하기(바꿔 말하기)·읽기 1', refUnit: '1과', refType: 'func' },
+
+      { id: 's-1204-1', date: '2026-12-04', week: '1주차', period: '1~2교시', unit: '1과', category: '문법', title: '1과 문법 4: -에 대해(서) & 1-2 듣기·말하기', refUnit: '1과', refType: 'g', refIdx: 3 },
+      { id: 's-1204-2', date: '2026-12-04', week: '1주차', period: '3교시', unit: '2과', category: '어휘', title: '2과 주제 도입 및 어휘 1 (흥미 vs 적성)', refUnit: '2과', refType: 'v1' },
+      { id: 's-1204-3', date: '2026-12-04', week: '1주차', period: '4교시', unit: '2과', category: '문법', title: '2과 문법 1: -(으)ㄹ 뿐이다 & 문법 2: -아/어 보니까', refUnit: '2과', refType: 'g', refIdx: 0 },
+
+      // 2주차
+      { id: 's-1207-1', date: '2026-12-07', week: '2주차', period: '1교시', unit: '2과', category: '어휘', title: '2-2 어휘 (면접·장학금·대학에 붙다/떨어지다)', refUnit: '2과', refType: 'v2' },
+      { id: 's-1207-2', date: '2026-12-07', week: '2주차', period: '2~4교시', unit: '2과', category: '기능', title: '2-1 듣기·말하기(엉뚱한 진로상담소)·읽기 & 인생그래프', refUnit: '2과', refType: 'func' },
+
+      { id: 's-1208-1', date: '2026-12-08', week: '2주차', period: '1~3교시', unit: '2과', category: '문법', title: '2과 문법 3: -냐고 하다/묻다 & 알바 면접 8팀 역할극', refUnit: '2과', refType: 'g', refIdx: 2 },
+      { id: 's-1208-2', date: '2026-12-08', week: '2주차', period: '4교시', unit: '2과', category: '기능', title: '2-2 듣기·말하기 (진학 대화 바꿔 말하기)', refUnit: '2과', refType: 'func' },
+
+      { id: 's-1209-1', date: '2026-12-09', week: '2주차', period: '1교시', unit: '2과', category: '문법', title: '2과 문법 4: -기 바라다', refUnit: '2과', refType: 'g', refIdx: 3 },
+      { id: 's-1209-2', date: '2026-12-09', week: '2주차', period: '2~4교시', unit: '2과', category: '쓰기', title: '2-2 읽기(TOPIK 53번) · 문어체/원고지 · [쓰기과제1: 진로]', refUnit: '2과', refType: 'write' },
+
+      { id: 's-1210-1', date: '2026-12-10', week: '2주차', period: '1~2교시', unit: '3과', category: '어휘', title: '3과 어휘 1(주거 6종·비용) & 문법 1: -(으)라고 하다', refUnit: '3과', refType: 'v1' },
+      { id: 's-1210-2', date: '2026-12-10', week: '2주차', period: '3~4교시', unit: '3과', category: '문법', title: '3과 문법 2: -(으)ㄴ/는 편이다 & 3-1 듣기', refUnit: '3과', refType: 'g', refIdx: 1 },
+
+      { id: 's-1211-1', date: '2026-12-11', week: '2주차', period: '1~2교시', unit: '3과', category: '문법', title: '3-2 어휘(집 안 공간·문제) & 문법 3: -기는 하다', refUnit: '3과', refType: 'g', refIdx: 2 },
+      { id: 's-1211-2', date: '2026-12-11', week: '2주차', period: '3~4교시', unit: '3과', category: '기능', title: '3-1 말하기·읽기(E-하우스) & 방 구하기 밸런스 게임', refUnit: '3과', refType: 'func' },
+
+      // 3주차
+      { id: 's-1214-1', date: '2026-12-14', week: '3주차', period: '1~3교시', unit: '3과', category: '문법', title: '3과 문법 4: -아/어 보이다 & 3-2 듣기·말하기(집주인 전화)·읽기', refUnit: '3과', refType: 'g', refIdx: 3 },
+      { id: 's-1214-2', date: '2026-12-14', week: '3주차', period: '4교시', unit: '3과', category: '쓰기', title: '[쓰기과제2: 살고 싶은 집] (400~600자 문어체)', refUnit: '3과', refType: 'write' },
+
+      { id: 's-1215-1', date: '2026-12-15', week: '3주차', period: '1교시', unit: '4과', category: '어휘', title: '4과 주제 도입 및 어휘 1 (여가 활동·효과·상태)', refUnit: '4과', refType: 'v1' },
+      { id: 's-1215-2', date: '2026-12-15', week: '3주차', period: '2~4교시', unit: '4과', category: '문법', title: '4과 문법 1: -아/어서 그런지 & 문법 2: -거든요 & 4-1 기능', refUnit: '4과', refType: 'g', refIdx: 0 },
+
+      { id: 's-1216-1', date: '2026-12-16', week: '3주차', period: '1~3교시', unit: '4과', category: '문법', title: '4-2 어휘 & 문법 3: -자고 하다 & 문법 4: -기만 하다', refUnit: '4과', refType: 'g', refIdx: 2 },
+      { id: 's-1216-2', date: '2026-12-16', week: '3주차', period: '4교시', unit: '4과', category: '기능', title: '4-1 읽기 & 4-2 듣기', refUnit: '4과', refType: 'func' },
+
+      { id: 's-1217-1', date: '2026-12-17', week: '3주차', period: '1교시', unit: '4과', category: '기능', title: '4-2 말하기 & 4-2 읽기', refUnit: '4과', refType: 'func' },
+      { id: 's-1217-2', date: '2026-12-17', week: '3주차', period: '2~4교시', unit: '5과', category: '문법', title: '5과 어휘 1 & 문법 1: -더니 & 5-1 듣기·말하기', refUnit: '5과', refType: 'g', refIdx: 0 },
+
+      { id: 's-1218-1', date: '2026-12-18', week: '3주차', period: '1~3교시', unit: '5과', category: '문법', title: '5과 문법 2: -(는)군요 · -았/었더니 · 5-2 어휘', refUnit: '5과', refType: 'g', refIdx: 1 },
+      { id: 's-1218-2', date: '2026-12-18', week: '3주차', period: '4교시', unit: '5과', category: '안내', title: '기능 과제 1 안내 [나의 최고의 음식] (12/23 발표)' },
+
+      // 4주차
+      { id: 's-1221-1', date: '2026-12-21', week: '4주차', period: '1~2교시', unit: '5과', category: '문법', title: '5과 문법 3: -거든 & 문법 4: -아/어 놓다/두다', refUnit: '5과', refType: 'g', refIdx: 2 },
+      { id: 's-1221-2', date: '2026-12-21', week: '4주차', period: '3~4교시', unit: '5과', category: '기능', title: '5-2 말하기·음식 맞히기 카드·듣기·읽기', refUnit: '5과', refType: 'func' },
+
+      { id: 's-1222-1', date: '2026-12-22', week: '4주차', period: '1~3교시', unit: '6과', category: '문법', title: '6과 어휘 1 & 문법 1: -느라고 & 문법 2: -(으)ㄹ 리가 없다', refUnit: '6과', refType: 'g', refIdx: 0 },
+      { id: 's-1222-2', date: '2026-12-22', week: '4주차', period: '4교시', unit: '6과', category: '기능', title: '6-1 듣기·말하기 (상품 교환 대화)', refUnit: '6과', refType: 'func' },
+
+      { id: 's-1223-1', date: '2026-12-23', week: '4주차', period: '1~2교시', unit: '6과', category: '문법', title: '6-2 어휘 & 문법 3: -와/과 달리 & 문법 4: -아도/어도', refUnit: '6과', refType: 'g', refIdx: 2 },
+      { id: 's-1223-2', date: '2026-12-23', week: '4주차', period: '3~4교시', unit: '6과', category: '기능', title: '6-2 듣기 & [기능과제1: 나의 최고의 음식 발표]' },
+
+      { id: 's-1224-1', date: '2026-12-24', week: '4주차', period: '1교시', unit: '6과', category: '기능', title: '6-2 말하기·읽기 & 교환/반품 신청서', refUnit: '6과', refType: 'func' },
+      { id: 's-1224-2', date: '2026-12-24', week: '4주차', period: '2~4교시', unit: '7과', category: '문법', title: '7과 어휘 1·2 & 문법 1: -(으)ㄹ지도 모르다', refUnit: '7과', refType: 'g', refIdx: 0 },
+
+      { id: 's-1225-1', date: '2026-12-25', week: '4주차', period: '전일', unit: '휴강', category: '휴강', title: '🎄 성탄절 (수업 없음)' },
+
+      // 5주차
+      { id: 's-1228-1', date: '2026-12-28', week: '5주차', period: '1~4교시', unit: '7과', category: '문법', title: '7과 문법 2: 피동사 (-이/히/리/기-) & 피동 게임·퀴즈 & 7-1 듣기', refUnit: '7과', refType: 'g', refIdx: 1 },
+      { id: 's-1229-1', date: '2026-12-29', week: '5주차', period: '1~4교시', unit: '7과', category: '문법', title: '7과 문법 3: -던 & 문법 4: -(으)ㄹ 텐데 & 7-1/7-2 기능', refUnit: '7과', refType: 'g', refIdx: 2 },
+      { id: 's-1230-1', date: '2026-12-30', week: '5주차', period: '1~4교시', unit: '8과', category: '문법', title: '중간시험 안내 · 7-2 기능 · 8과 어휘 1 & 문법 1: 간접화법 축약(-대요)', refUnit: '8과', refType: 'g', refIdx: 0 },
+      { id: 's-1231-1', date: '2026-12-31', week: '5주차', period: '전일', unit: '휴강', category: '휴강', title: '성균어학원 휴일 (수업 없음)' },
+      { id: 's-0101-1', date: '2027-01-01', week: '5주차', period: '전일', unit: '휴강', category: '휴강', title: '🌅 신정 / 설날 (수업 없음)' },
+
+      // 6주차
+      { id: 's-0104-1', date: '2027-01-04', week: '6주차', period: '1~4교시', unit: '8과', category: '문법', title: '8과 문법 2: -(으)ㄴ/는데도 · 8-2 어휘 · 중간시험 문법 복습', refUnit: '8과', refType: 'g', refIdx: 1 },
+      { id: 's-0105-1', date: '2027-01-05', week: '6주차', period: '1~4교시', unit: '복습', category: '시험', title: '중간시험 총복습 (문법 복습 02 & 기능 복습 03·04)' },
+      { id: 's-0106-1', date: '2027-01-06', week: '6주차', period: '1~2교시', unit: '시험', category: '시험', title: '✍️ 중간시험 (1교시 문법 / 2교시 쓰기)' },
+      { id: 's-0107-1', date: '2027-01-07', week: '6주차', period: '1~2교시', unit: '시험', category: '시험', title: '🎧 중간시험 (1교시 듣기 / 2교시 말하기)' },
+      { id: 's-0108-1', date: '2027-01-08', week: '6주차', period: '전일', unit: '행사', category: '안내', title: '🚌 현장학습' },
+
+      // 7주차
+      { id: 's-0111-1', date: '2027-01-11', week: '7주차', period: '1~4교시', unit: '8과', category: '문법', title: '중간시험 확인 · 8과 문법 3: -다면서요? & 문법 4: -(이)라도 & 8과 기능', refUnit: '8과', refType: 'g', refIdx: 2 },
+      { id: 's-0112-1', date: '2027-01-12', week: '7주차', period: '1~4교시', unit: '9과', category: '쓰기', title: '8과 활동 · [쓰기과제3: 계절과 날씨] · 9과 어휘 1 & 문법 1: -아야/어야', refUnit: '9과', refType: 'g', refIdx: 0 },
+      { id: 's-0113-1', date: '2027-01-13', week: '7주차', period: '1~4교시', unit: '9과', category: '문법', title: '9과 문법 2: -는 바람에 · 9-2 어휘 · 9-1 듣기/말하기/증상 카드', refUnit: '9과', refType: 'g', refIdx: 1 },
+      { id: 's-0114-1', date: '2027-01-14', week: '7주차', period: '1~4교시', unit: '9과', category: '쓰기', title: '9과 문법 3: -다면 & 문법 4: -(으)ㄹ까 봐 · 9-1 읽기 · [쓰기과제4: 건강관리법]', refUnit: '9과', refType: 'g', refIdx: 2 },
+      { id: 's-0115-1', date: '2027-01-15', week: '7주차', period: '1~4교시', unit: '10과', category: '어휘', title: '9-2 듣기/읽기 · 10과 어휘 1(공공기관) & 10-1 듣기/읽기(은행)', refUnit: '10과', refType: 'v1' },
+
+      // 8주차
+      { id: 's-0118-1', date: '2027-01-18', week: '8주차', period: '1~4교시', unit: '10과', category: '문법', title: '10과 문법 1: -아/어 있다 & 문법 2: -았/었던 & 10-1 말하기/10-2 읽기', refUnit: '10과', refType: 'g', refIdx: 0 },
+      { id: 's-0119-1', date: '2027-01-19', week: '8주차', period: '1~4교시', unit: '10과', category: '문법', title: '10-2 어휘 & 문법 3: -(으)ㄹ 뻔했다 & 문법 4: 아무 & 10-2 기능', refUnit: '10과', refType: 'g', refIdx: 2 },
+      { id: 's-0120-1', date: '2027-01-20', week: '8주차', period: '1~4교시', unit: '11과', category: '문법', title: '11과 어휘 1 & 문법 1: -잖아요(vs거든요) & 문법 2: -는 데 & 11-1 기능', refUnit: '11과', refType: 'g', refIdx: 0 },
+      { id: 's-0121-1', date: '2027-01-21', week: '8주차', period: '1~4교시', unit: '11과', category: '문법', title: '11과 문법 3: 사동사 (-이/히/리/기/우/추-) & 연습·퀴즈', refUnit: '11과', refType: 'g', refIdx: 2 },
+      { id: 's-0122-1', date: '2027-01-22', week: '8주차', period: '1~4교시', unit: '11과', category: '문법', title: '11-2 어휘 & 문법 4: 만에 & 11-2 기능 · 12과 어휘 1 도입', refUnit: '11과', refType: 'g', refIdx: 3 },
+
+      // 9주차
+      { id: 's-0125-1', date: '2027-01-25', week: '9주차', period: '1~4교시', unit: '12과', category: '문법', title: '12과 문법 1: -척하다 & 문법 2: -더라고요 & 경험 말하기·12-1 듣기', refUnit: '12과', refType: 'g', refIdx: 0 },
+      { id: 's-0126-1', date: '2027-01-26', week: '9주차', period: '1~4교시', unit: '12과', category: '문법', title: '12-2 어휘 & 문법 3: -(으)면 -(으)ㄹ수록 & 12과 기능', refUnit: '12과', refType: 'g', refIdx: 2 },
+      { id: 's-0127-1', date: '2027-01-27', week: '9주차', period: '1~4교시', unit: '13과', category: '문법', title: '12과 문법 4: -만큼 · 13과 어휘 1 & 문법 1: -나요/-(으)ㄴ가요?', refUnit: '13과', refType: 'g', refIdx: 0 },
+      { id: 's-0128-1', date: '2027-01-28', week: '9주차', period: '1~4교시', unit: '13과', category: '문법', title: '13과 문법 2: -아/어지다 · 13-2 어휘 · 기능과제2 [유행 발표] 안내', refUnit: '13과', refType: 'g', refIdx: 1 },
+      { id: 's-0129-1', date: '2027-01-29', week: '9주차', period: '1~4교시', unit: '13과', category: '문법', title: '13과 문법 3: -게 하다 & 문법 4: -아/어 가지고 · 14과 어휘 1 도입', refUnit: '13과', refType: 'g', refIdx: 2 },
+
+      // 10주차
+      { id: 's-0201-1', date: '2027-02-01', week: '10주차', period: '1~4교시', unit: '14과', category: '문법', title: '14과 문법 1: -듯이 & 문법 2: -(으)ㄹ 걸 그랬다 · 14-1 기능 · 14-2 어휘', refUnit: '14과', refType: 'g', refIdx: 0 },
+      { id: 's-0202-1', date: '2027-02-02', week: '10주차', period: '1~4교시', unit: '14과', category: '쓰기', title: '14과 문법 3: -모양이다 & 문법 4: -(으)ㄹ걸요 · [쓰기과제5: 후회되는 일]', refUnit: '14과', refType: 'g', refIdx: 2 },
+      { id: 's-0203-1', date: '2027-02-03', week: '10주차', period: '1~4교시', unit: '15과', category: '문법', title: '14과 읽기/말하기 · 15과 어휘 1 & 문법 1: -지요 & 문법 2: -아/어 버리다', refUnit: '15과', refType: 'g', refIdx: 0 },
+      { id: 's-0204-1', date: '2027-02-04', week: '10주차', period: '1~4교시', unit: '15과', category: '문법', title: '기말시험 안내 · 15-2 어휘 · 문법 3: -도록 하다 & 문법 4: -에 따라서 · [유행 발표]', refUnit: '15과', refType: 'g', refIdx: 2 },
+      { id: 's-0205-1', date: '2027-02-05', week: '10주차', period: '전일', unit: '휴강', category: '휴강', title: '성균어학원 휴일 (수업 없음)' },
+
+      // 11주차
+      { id: 's-0208-1', date: '2027-02-08', week: '11주차', period: '전일', unit: '휴강', category: '휴강', title: '🧧 설 연휴 (2/8~2/9 수업 없음)' },
+      { id: 's-0210-1', date: '2027-02-10', week: '11주차', period: '1~4교시', unit: '16과', category: '문법', title: '16과 어휘 1 & 문법 1: -고 말다 & 문법 2: -나 보다 · 기말 문법 복습', refUnit: '16과', refType: 'g', refIdx: 0 },
+      { id: 's-0211-1', date: '2027-02-11', week: '11주차', period: '1~4교시', unit: '복습', category: '시험', title: '기말시험 대비 총복습 (문법 02 & 기능 03·04)' },
+      { id: 's-0212-1', date: '2027-02-12', week: '11주차', period: '1교시', unit: '시험', category: '시험', title: '✍️ 기말시험 (문법)' },
+
+      // 12주차
+      { id: 's-0215-1', date: '2027-02-15', week: '12주차', period: '1~2교시', unit: '시험', category: '시험', title: '✍️ 기말시험 (1교시 쓰기 / 2교시 듣기)' },
+      { id: 's-0216-1', date: '2027-02-16', week: '12주차', period: '1~2교시', unit: '시험', category: '시험', title: '🗣️ 기말시험 (말하기)' },
+      { id: 's-0217-1', date: '2027-02-17', week: '12주차', period: '1~3교시', unit: '16과', category: '문법', title: '기말 확인 · 16-2 어휘 · 문법 3: -곤 하다 & 문법 4: -는 대로 · 🎓 수료식', refUnit: '16과', refType: 'g', refIdx: 2 },
+      { id: 's-0219-1', date: '2027-02-19', week: '12주차', period: '전일', unit: '시험', category: '시험', title: '재시험' }
+    ];
+
+    // =========================================================================
+    // 3. 문제 은행 기본 데이터 (교재 인물: 뚜언, 히엔, 빙빙, 왕량, 아오이, 안나, 제임스, 유미, 성민, 민수)
+    // =========================================================================
+    const DEFAULT_QBANK = [
+      {
+        id: 'q-u1-all', unit: '1과', type: '어휘+문법 종합 복습문제',
+        title: '[1과 동아리 문화] 어휘·문법 종합 복습문제',
+        desc: '1~2급 및 3급 1과 어휘·문법으로만 구성 (대화형 빈칸 채우기)',
+        parts: [
+          {
+            heading: 'Ⅰ. 알맞은 어휘를 골라 형태를 바꾸어 빈칸을 완성하세요.',
+            box: '가입하다 / 교류하다 / 홍보하다 / 참석하다 / 알차다 / 인간관계 / 설명회 / 회비',
+            items: [
+              { num: 1, lines: ['왕량: 히엔 씨, 이번 학기에 사진 동아리에 (          )려고 해요?', '히엔: 네, 내일 동아리 (          )에 (          )아서/어서 자세한 이야기를 들어 보려고 해요.'], answer: '가입하 / 설명회 / 참석해(참석하)' },
+              { num: 2, lines: ['유미: 뚜언 씨, 동아리 활동을 하면 어떤 점이 좋아요?', '뚜언: 한국 학생들과 (          )면서 넓은 (          )을/를 만들 수 있어서 대학 생활이 아주 (          )아/어져요.'], answer: '교류하 / 인간관계 / 알차' }
+            ]
+          },
+          {
+            heading: 'Ⅱ. 괄호 안의 단어와 1과 문법을 사용하여 대화를 완성하세요.',
+            box: '-(느)ㄴ다고/다고 하다 / -고 나서 / -지 그래요? / N에 대해(서)',
+            items: [
+              { num: 1, lines: ['안나: 제임스 씨, 어제부터 감기 기운이 있어서 계속 기침이 나요.', '제임스: 더 아프기 전에 빨리 병원에 (                              )(가다).'], answer: '가지 그래요?' },
+              { num: 2, lines: ['민수: 아오이 씨, 오늘 수업이 끝나면 뭐 할 거예요?', '아오이: 친구랑 저녁을 (                              )(먹다) 동아리 환영회에 갈 거예요.'], answer: '먹고 나서' },
+              { num: 3, lines: ['빙빙: 성민 씨가 이번 방학에 제주도에 간대요?', '유미: 아니요, 성민 씨는 제주도가 아니라 경주에 (                              )(가다) 했어요.'], answer: '간다고' },
+              { num: 4, lines: ['뚜언: 히엔 씨, 내일 발표 주제를 정했어요?', '히엔: 네, 저는 한국의 (                              )(동아리 문화) 발표하려고 해요.'], answer: '동아리 문화에 대해(서)' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'q-u2-all', unit: '2과', type: '어휘+문법 종합 복습문제',
+        title: '[2과 적성과 진로] 어휘·문법 종합 복습문제',
+        desc: '어휘 5문항 + 문법 6문항 (뚜언, 히엔, 빙빙, 아오이, 제임스 등 등장)',
+        parts: [
+          {
+            heading: 'Ⅰ. 알맞은 어휘를 골라 형태를 바꾸어 빈칸을 완성하세요.',
+            box: '적성검사 / 진로를 정하다 / 지원하다 / 등록하다 / 장학금 / 면접 / 대학에 붙다 / 떨어지다 / 뛰어나다 / 활기차다',
+            items: [
+              { num: 1, lines: ['유미: 뚜언 씨, 이번 학기에 성적이 좋아서 (          )을/를 받았다고 들었어요. 축하해요!', '뚜언: 고마워요. 다음 달에 한국 대학교에 (          )을/ㄹ 거예요.', '유미: 뚜언 씨는 한국어 실력이 (          )아서/어서 꼭 (          )을/ㄹ 거예요. 합격하면 날짜 안에 꼭 (          )으세요/세요!'], answer: '장학금 / 지원하 / 뛰어나 / 대학에 붙 / 등록하' },
+              { num: 2, lines: ['제임스: 안나 씨, 어제 회사 (          )은/는 잘 봤어요?', '안나: 아니요, 너무 떨려서 대답을 잘 못했어요. 이번에는 (          )을/ㄹ 것 같아요.', '제임스: 안나 씨는 성격이 밝고 (          )아서/어서 괜찮을 거예요.'], answer: '면접 / 떨어지 / 활기차' },
+              { num: 3, lines: ['히엔: 빙빙 씨, 졸업하고 무슨 일을 할지 아직 (          )지 못했어요?', '빙빙: 네, 고민이에요. 그래서 내일 학교에서 (          )을/를 받아 보려고 해요.'], answer: '진로를 정하 / 적성검사' }
+            ]
+          },
+          {
+            heading: 'Ⅱ. 괄호 안의 단어와 2과 문법을 사용하여 대화를 완성하세요.',
+            box: '-(으)ㄹ 뿐(이다) / N뿐(이다) / -아/어 보니까 / -냐고 하다(묻다) / -기 바라다',
+            items: [
+              { num: 1, lines: ['성민: 유미 씨, 옷을 정말 잘 입네요! 패션 전공이에요?', '유미: 아니에요. 그냥 옷 사는 것을 (                              )(좋아하다).'], answer: '좋아할 뿐이에요' },
+              { num: 2, lines: ['아오이: 한국에서 직접 (                              )(살다) 어때요?', '왕량: 생각보다 교통이 아주 편리하고 음식도 맛있어요.'], answer: '살아 보니까' },
+              { num: 3, lines: ['유미: 어제 식당 아르바이트 면접 잘 봤어요? 사장님이 뭐라고 물어봤어요?', '뚜언: 사장님이 주말에도 (                              )(일할 수 있다) 물어봤어요.'], answer: '일할 수 있냐고' },
+              { num: 4, lines: ['히엔: 내일 대학교 면접이 있어서 너무 긴장돼요.', '빙빙: 마음을 편하게 먹고 힘내세요. 내일 면접을 꼭 (                              )(잘 보다).'], answer: '잘 보기 바라요(바랍니다)' },
+              { num: 5, lines: ['제임스: 한국에 와서 힘들 때 누구한테 이야기해요?', '안나: 여기에는 가족이 없어서 힘들 때 이야기할 수 있는 사람은 (                              )(친구).'], answer: '친구뿐이에요' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'q-u3-v1', unit: '3과', type: '어휘 1 대화 문제',
+        title: '[3과 방 구하기] 어휘 1 대화 문제 (주거 형태 & 비용)',
+        desc: '주거 형태 6종, 집 조건 연어, 부동산·비용 어휘 5종',
+        parts: [
+          {
+            heading: 'Ⅰ. 알맞은 어휘를 골라 빈칸을 완성하세요.',
+            box: '기숙사 / 하숙집 / 원룸 / 오피스텔 / 고시원 / 전망 / 편의 시설 / 방값 / 부동산 / 보증금 / 월세 / 관리비 / 공공요금',
+            items: [
+              { num: 1, lines: ['유미: 뚜언 씨, 지금 어디에 살아요?', '뚜언: 저는 학교 안에 있는 (          )에 살아요. 둘이 살아서 조금 좁지만 (          )이/가 싸서 좋아요.', '유미: 저는 혼자 조용히 살고 싶어서 다음 달에 학교 근처 (          )으로 이사할 거예요.'], answer: '기숙사 / 방값 / 원룸' },
+              { num: 2, lines: ['제임스: 안나 씨, 새로 이사한 (          )은/는 어때요?', '안나: 20층이라서 창문 밖 (          )이/가 정말 좋고, 앞에 마트랑 은행이 있어서 (          )도 많아요.'], answer: '오피스텔 / 전망 / 편의 시설' },
+              { num: 3, lines: ['성민: 아오이 씨, 새 방은 잘 구했어요?', '아오이: 네, 어제 학교 앞 (          )에 가서 구했어요. (          )은/는 500만 원이고 매달 내는 (          )은/는 50만 원이에요. 엘리베이터 (          )하고 전기·수도 같은 (          )은/는 따로 내야 해요.'], answer: '부동산 / 보증금 / 월세 / 관리비 / 공공요금' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'q-u3-all', unit: '3과', type: '어휘+문법 종합 복습문제',
+        title: '[3과 방 구하기] 어휘·문법 종합 복습문제',
+        desc: '1~2급 및 3급 1~3과 어휘·문법으로만 구성',
+        parts: [
+          {
+            heading: 'Ⅰ. 알맞은 어휘를 골라 형태를 바꾸어 빈칸을 완성하세요.',
+            box: '소음 / 물이 새다 / 고장이 나다 / 변기가 막히다 / 집주인 / 보일러 / 온수 / 난방',
+            items: [
+              { num: 1, lines: ['제임스: 안나 씨, 어제 (          )한테 전화했어요?', '안나: 네, 어젯밤에 갑자기 (          )이/가 (          )아서/어서 (          )도 안 되고 (          )도 안 나와서 너무 불편했어요.'], answer: '집주인 / 보일러 / 고장이 나(났) / 난방 / 온수' },
+              { num: 2, lines: ['히엔: 빙빙 씨, 요즘 왜 이렇게 피곤해 보여요?', '빙빙: 옆집 (          ) 때문에 잠을 못 잤어요. 게다가 오늘 아침에는 화장실 (          )아서/어서 물도 안 내려가요.'], answer: '소음 / 변기가 막혀(막히)' }
+            ]
+          },
+          {
+            heading: 'Ⅱ. 괄호 안의 단어와 3과 문법을 사용하여 대화를 완성하세요.',
+            box: '-(으)라고 하다 / -(으)ㄴ/는 편이다 / -기는 하다 / -아/어 보이다',
+            items: [
+              { num: 1, lines: ['아오이: 성민 씨, 오늘 얼굴이 안 좋네요. 아주 (                              )(피곤하다).', '성민: 어젯밤에 시험공부를 하느라고 잠을 못 잤어요.'], answer: '피곤해 보여요' },
+              { num: 2, lines: ['유미: 뚜언 씨, 지금 사는 기숙사 방이 넓어요?', '뚜언: 아니요, 둘이 같이 써서 좀 (                              )(좁다). 그래도 학교에서 가까워요.'], answer: '좁은 편이에요' },
+              { num: 3, lines: ['히엔: 빙빙 씨, 한국 음식을 잘 먹어요?', '빙빙: 네, 한국 음식이 좀 (                              )(맵다) 맛있어서 자주 먹어요.'], answer: '맵기는 하지만(맵기는 한데)' },
+              { num: 4, lines: ['성민: 아오이 씨, 어제 집주인 아저씨한테 전화했어요?', '아오이: 네, 보일러가 고장이 나서 빨리 (                              )(고쳐 주다) 했어요.'], answer: '고쳐 달라고' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'q-u4-all', unit: '4과', type: '어휘+문법 종합 복습문제',
+        title: '[4과 현대인의 여가 활동] 어휘·문법 종합 복습문제',
+        desc: '여가 활동 짝꿍 동사, 효과 어휘, 4과 문법 4종',
+        parts: [
+          {
+            heading: 'Ⅰ. 알맞은 어휘를 골라 형태를 바꾸어 빈칸을 완성하세요.',
+            box: '공연을 관람하다 / 악기를 연주하다 / 스트레스가 해소되다 / 정신이 맑아지다 / 정신없다 / 한가하다 / 즐기다',
+            items: [
+              { num: 1, lines: ['유미: 뚜언 씨, 이번 주에 많이 바빠요?', '뚜언: 네, 시험 준비 때문에 하루 종일 (          )았/었어요. 그래도 주말에는 (          )아서/어서 친구하고 같이 (          )려고 해요.'], answer: '정신없 / 한가하 / 공연을 관람하' },
+              { num: 2, lines: ['히엔: 빙빙 씨, 아침마다 요가를 해요?', '빙빙: 네, 요가를 하면 (          )고 (          )아서/어서 요즘 요가를 정말 (          )고 있어요.'], answer: '정신이 맑아지 / 스트레스가 해소되 / 즐기' }
+            ]
+          },
+          {
+            heading: 'Ⅱ. 괄호 안의 단어와 4과 문법을 사용하여 대화를 완성하세요.',
+            box: '-아서/어서 그런지 / -거든요 / -자고 하다 / -기만 하다',
+            items: [
+              { num: 1, lines: ['왕량: 안나 씨, 요즘 얼굴이 아주 좋아 보여요!', '안나: 매일 아침에 (                              )(운동을 하다) 몸이 가벼운 것 같아요.'], answer: '운동을 해서 그런지' },
+              { num: 2, lines: ['성민: 제임스 씨, 금요일 저녁에 같이 영화 보러 갈래요?', '제임스: 미안해요. 금요일에는 동아리 (                              )(모임이 있다).'], answer: '모임이 있거든요' },
+              { num: 3, lines: ['유미: 아오이 씨가 방학에 뭐 하자고 했어요?', '뚜언: 아오이 씨가 같이 제주도로 (                              )(여행을 가다) 했어요.'], answer: '여행을 가자고' },
+              { num: 4, lines: ['히엔: 동호회에 가입하려면 어떻게 해야 해요?', '빙빙: 어렵지 않아요. 가입 신청서를 (                              )(내다) 돼요.'], answer: '내기만 하면' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'q-u5-all', unit: '5과', type: '어휘+문법 종합 복습문제',
+        title: '[5과 음식과 요리] 어휘·문법 종합 복습문제',
+        desc: '요리 동사·맛 어휘 & 5과 문법 4종',
+        parts: [
+          {
+            heading: 'Ⅰ. 알맞은 어휘를 골라 형태를 바꾸어 빈칸을 완성하세요.',
+            box: '볶다 / 썰다 / 손질하다 / 쌈을 싸다 / 매콤하다 / 신선하다',
+            items: [
+              { num: 1, lines: ['왕량: 유미 씨, 잡채를 만들 때 먼저 뭐 해야 해요?', '유미: 먼저 (          )은/ㄴ 재료를 깨끗이 (          )아서/어서 작게 (          )아/어 놓으세요. 그다음에 프라이팬에 넣고 (          )으면/면 돼요.'], answer: '신선하 / 손질해(손질하) / 썰 / 볶' }
+            ]
+          },
+          {
+            heading: 'Ⅱ. 괄호 안의 단어와 5과 문법을 사용하여 대화를 완성하세요.',
+            box: '-더니 / -(는)군요 / -거든 / -아/어 놓다',
+            items: [
+              { num: 1, lines: ['안나: 어제는 날씨가 아주 (                              )(춥다) 오늘은 정말 따뜻하네요.', '제임스: 맞아요. 산책하기 좋은 날씨예요.'], answer: '춥더니' },
+              { num: 2, lines: ['뚜언: 저는 집에서 매일 한국 음식을 만들어 먹어요.', '유미: 와, 뚜언 씨는 요리하는 것을 정말 (                              )(좋아하다)!'], answer: '좋아하는군요' },
+              { num: 3, lines: ['성민: 라면을 처음 끓여 봐서 잘 모르겠어요.', '히엔: 간단해요. 물이 (                              )(끓다) 면하고 수프를 넣으세요.'], answer: '끓거든' },
+              { num: 4, lines: ['빙빙: 이번 연휴에 부산에 간다면서요? 기차표는 샀어요?', '아오이: 네, 사람이 많을 것 같아서 지난주에 미리 (                              )(예매하다).'], answer: '예매해 놓았어요(두었어요)' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. 상태 관리 (State & LocalStorage)
+    // =========================================================================
+    const LS_SCHEDULE = 'skku_lv3_schedule_26_4_v1';
+    const LS_QBANK = 'skku_lv3_qbank_26_4_v1';
+
+    let scheduleData = [];
+    let qbankData = [];
+    let selectedWeek = 'ALL';
+    let selectedScheduleId = null;
+    let selectedQBankId = 'q-u2-all';
+    let selectedDictUnit = 'ALL';
+
+    function initApp() {
+      // Load schedule
+      try {
+        const savedS = localStorage.getItem(LS_SCHEDULE);
+        scheduleData = savedS ? JSON.parse(savedS) : JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+      } catch (e) {
+        scheduleData = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+      }
+      sortSchedule();
+
+      // Load qbank
+      try {
+        const savedQ = localStorage.getItem(LS_QBANK);
+        qbankData = savedQ ? JSON.parse(savedQ) : JSON.parse(JSON.stringify(DEFAULT_QBANK));
+      } catch (e) {
+        qbankData = JSON.parse(JSON.stringify(DEFAULT_QBANK));
+      }
+
+      if (scheduleData.length > 0) selectedScheduleId = scheduleData[0].id;
+
+      // Populate unit dropdown
+      const unitSelect = document.getElementById('unit-filter');
+      UNITS_MASTER.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.unit;
+        opt.textContent = `${u.unit} ${u.title}`;
+        unitSelect.appendChild(opt);
+      });
+
+      renderWeekFilters();
+      renderScheduleList();
+      renderGuidePanel();
+      renderDictChips();
+      renderDictContent();
+      renderQBankSidebar();
+      renderQuestionPreview();
+      renderManageList();
+    }
+
+    function sortSchedule() {
+      scheduleData.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    }
+
+    function saveSchedule() {
+      sortSchedule();
+      try { localStorage.setItem(LS_SCHEDULE, JSON.stringify(scheduleData)); } catch (e) {}
+    }
+
+    function saveQBank() {
+      try { localStorage.setItem(LS_QBANK, JSON.stringify(qbankData)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. 탭 전환 & 유틸리티
+    // =========================================================================
+    function switchTab(tab) {
+      ['schedule', 'dict', 'qbank', 'manage'].forEach(t => {
+        const v = document.getElementById('view-' + t);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          v.classList.remove('hidden');
+          v.classList.add('block');
+          btn.classList.add('nav-tab-active');
+          btn.classList.remove('text-[#6B5E69]', 'border-transparent');
+        } else {
+          v.classList.add('hidden');
+          v.classList.remove('block');
+          btn.classList.remove('nav-tab-active');
+          btn.classList.add('text-[#6B5E69]', 'border-transparent');
+        }
+      });
+    }
+
+    function getCatBadge(cat) {
+      switch (cat) {
+        case '어휘': return 'bg-gold-soft text-[#8E6636] border-gold-border';
+        case '문법': return 'bg-plum-soft text-plum border-plum-border';
+        case '기능': case '말하기': case '읽기': return 'bg-rose-soft text-rose-dark border-rose-border';
+        case '쓰기': return 'bg-[#F3EDF7] text-[#6D4C7D] border-[#DFD2E8]';
+        case '시험': return 'bg-[#2D242C] text-white border-[#2D242C]';
+        case '휴강': return 'bg-[#F5F0EB] text-[#9B8D98] border-champagne';
+        default: return 'bg-ivory text-[#6B5E69] border-champagne';
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const wrap = document.getElementById('toast-wrap');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      wrap.classList.remove('hidden');
+      wrap.classList.add('toast-anim');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        wrap.classList.add('hidden');
+        wrap.classList.remove('toast-anim');
+      }, 2500);
+    }
+
+    function copyText(text) {
+      const el = document.getElementById('clip-helper');
+      el.value = text;
+      el.select();
+      el.setSelectionRange(0, 999999);
+      try {
+        document.execCommand('copy');
+        showToast('클립보드에 복사되었습니다! 한글(HWP)이나 워드에 바로 붙여넣기 하세요.');
+      } catch (e) {
+        showToast('복사에 실패했습니다. 다운로드 버튼을 이용해 주세요.', '⚠️');
+      }
+    }
+
+    // =========================================================================
+    // 6. TAB 1: 세부계획표 & 교사용 수업 가이드
+    // =========================================================================
+    function renderWeekFilters() {
+      const weeks = ['ALL', ...Array.from({ length: 12 }, (_, i) => `${i + 1}주차`)];
+      const bar = document.getElementById('week-filter-bar');
+      bar.innerHTML = weeks.map(w => {
+        const active = selectedWeek === w;
+        return `
+          <button onclick="setWeekFilter('${w}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+              active
+                ? 'bg-plum text-white shadow-sm'
+                : 'bg-ivory text-[#6B5E69] hover:bg-plum-soft hover:text-plum border border-champagne'
+            }">
+            ${w === 'ALL' ? '전체 주차' : w}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setWeekFilter(w) {
+      selectedWeek = w;
+      renderWeekFilters();
+      renderScheduleList();
+    }
+
+    function renderScheduleList() {
+      const uFilter = document.getElementById('unit-filter').value;
+      const kw = document.getElementById('schedule-search').value.trim().toLowerCase();
+
+      const filtered = scheduleData.filter(s => {
+        const okW = selectedWeek === 'ALL' || s.week === selectedWeek;
+        const okU = uFilter === 'ALL' || s.unit === uFilter;
+        const okK = !kw || s.title.toLowerCase().includes(kw) || s.unit.toLowerCase().includes(kw) || s.date.includes(kw);
+        return okW && okU && okK;
+      });
+
+      document.getElementById('schedule-count').textContent = `${filtered.length}개 진도`;
+      const container = document.getElementById('schedule-list');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="py-12 text-center text-sm text-[#9B8D98]">조건에 맞는 진도가 없습니다.</div>`;
+        return;
+      }
+
+      // 날짜별 그룹화
+      const groups = {};
+      filtered.forEach(item => {
+        if (!groups[item.date]) groups[item.date] = [];
+        groups[item.date].push(item);
+      });
+
+      container.innerHTML = Object.keys(groups).map(date => {
+        const items = groups[date];
+        const shortDate = date.slice(5).replace('-', '/');
+        const weekLabel = items[0].week || '';
+        return `
+          <div class="rounded-2xl border border-champagne/80 bg-[#FDFBF9] overflow-hidden">
+            <div class="px-3.5 py-2 bg-[#F7F1EB]/70 border-b border-champagne/60 flex items-center justify-between">
+              <span class="text-xs font-extrabold text-plum font-mono">📅 ${shortDate}</span>
+              <span class="text-[11px] font-bold text-[#8E6636]">${weekLabel}</span>
+            </div>
+            <div class="p-1.5 space-y-1">
+              ${items.map(item => {
+                const active = item.id === selectedScheduleId;
+                return `
+                  <button onclick="selectSchedule('${item.id}')"
+                    class="w-full text-left p-2.5 rounded-xl border transition-all ${
+                      active ? 'schedule-btn-active' : 'border-transparent hover:bg-white'
+                    }">
+                    <div class="flex items-center justify-between gap-1.5 mb-1">
+                      <span class="text-[11px] font-bold text-[#7D6E7B]">${item.period || ''}</span>
+                      <div class="flex items-center gap-1">
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-ivory text-[#5B4F59] border border-champagne">${item.unit}</span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${getCatBadge(item.category)}">${item.category}</span>
+                      </div>
+                    </div>
+                    <div class="text-xs sm:text-sm font-bold text-[#2D242C] leading-snug">${item.title}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectSchedule(id) {
+      selectedScheduleId = id;
+      renderScheduleList();
+      renderGuidePanel();
+      if (window.innerWidth < 1024) {
+        document.getElementById('guide-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderGuidePanel() {
+      const panel = document.getElementById('guide-panel');
+      const item = scheduleData.find(s => s.id === selectedScheduleId);
+
+      if (!item) {
+        panel.innerHTML = `<div class="py-20 text-center text-[#9B8D98] text-sm">좌측 계획표에서 진도를 선택해 주세요.</div>`;
+        return;
+      }
+
+      const unitObj = UNITS_MASTER.find(u => u.unit === (item.refUnit || item.unit));
+      const linkedQ = qbankData.find(q => q.unit === item.unit);
+
+      let headerHtml = `
+        <div class="border-b border-champagne pb-4 mb-6 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-plum-soft text-plum font-mono">📅 ${item.date} (${item.week})</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-ivory text-[#5B4F59] border border-champagne">${item.period || ''}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg border ${getCatBadge(item.category)}">${item.category}</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#2D242C] leading-tight">${item.title}</h2>
+            ${unitObj ? `<p class="text-xs sm:text-sm text-[#7D6E7B] mt-1">성균 한국어 3급 · ${unitObj.unit} ${unitObj.title}</p>` : ''}
+          </div>
+          ${linkedQ ? `
+            <button onclick="openQBankById('${linkedQ.id}')"
+              class="shrink-0 px-3.5 py-2 rounded-xl bg-rose-soft hover:bg-[#F8DCE1] text-rose-dark border border-rose-border text-xs sm:text-sm font-bold transition-colors flex items-center gap-1.5">
+              <span>📝</span> ${item.unit} 복습문제 바로가기
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      let bodyHtml = '';
+
+      if (item.category === '쓰기') {
+        bodyHtml += `
+          <div class="p-5 rounded-2xl bg-plum-soft/60 border border-plum-border space-y-2.5 mb-5">
+            <h3 class="text-sm font-extrabold text-plum">✍️ 3급 문법 쓰기 과제 필수 가이드 (26-4학기 기준)</h3>
+            <ul class="text-sm text-[#3D313B] space-y-1.5 list-disc pl-5">
+              <li><strong>분량 및 문체:</strong> 원고지 <strong>400~600자</strong>, 반드시 <strong>문어체(-ㄴ다/는다)</strong> 사용</li>
+              <li><strong>문단 구성:</strong> 3문단(처음–중간–끝) 구성 권장</li>
+              <li><strong>어휘·문법:</strong> 3급 어휘 및 3급 문법 <strong>7개 정도</strong> 사용 권장</li>
+              <li><strong>제출 및 첨삭:</strong> 수업 시간 내 완성 제출 (미완성 시 다음 수업일 제출, 1주일 내 첨삭 배부)</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      if (unitObj) {
+        // 문법 가이드 렌더링
+        if (item.category === '문법' || item.refType === 'g') {
+          const gIdx = item.refIdx ?? 0;
+          const gList = [unitObj.grammars[gIdx], unitObj.grammars[gIdx + 1]].filter(Boolean);
+          bodyHtml += gList.map(g => renderGrammarCardHtml(g)).join('');
+        }
+
+        // 어휘 가이드 렌더링
+        if (item.category === '어휘' || item.refType === 'v1' || item.refType === 'v2') {
+          const words = item.refType === 'v2' ? unitObj.v2 : unitObj.v1;
+          bodyHtml += `
+            <div class="p-5 rounded-2xl bg-gold-soft/60 border border-gold-border space-y-3 mb-5">
+              <h3 class="text-sm font-extrabold text-[#8E6636]">💡 ${unitObj.unit} 핵심 어휘 교사 지도 팁 (1~2급 눈높이)</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${words.map(w => `<span class="px-2.5 py-1 rounded-lg bg-white border border-gold-border text-xs font-bold text-[#3D313B]">${w}</span>`).join('')}
+              </div>
+              <p class="text-xs sm:text-sm text-[#5B4F59] leading-relaxed">
+                <strong>수업 팁:</strong> 단어를 하나씩 번역하기보다 <strong>짝꿍 연어(동사/형용사 세트)</strong>와 <strong>반의어 대비</strong>로 칠판에 도식화해 주세요. 도입 질문으로 학생들의 실제 경험을 먼저 끌어낸 뒤 어휘를 연결하면 기억에 오래 남습니다.
+              </p>
+            </div>
+          `;
+        }
+
+        // 기능(말하기/읽기) 가이드 렌더링
+        if (item.category === '기능' || item.refType === 'func') {
+          bodyHtml += `
+            <div class="p-5 rounded-2xl bg-rose-soft/60 border border-rose-border space-y-3 mb-5">
+              <h3 class="text-sm font-extrabold text-rose-dark">🎭 말하기·읽기 활동 아이디어 (${unitObj.unit} ${unitObj.title})</h3>
+              <ul class="text-sm text-[#3D313B] space-y-2 list-disc pl-5 leading-relaxed">
+                <li><strong>말하기 확장:</strong> 교재 대화문 단순 대입 연습 후, <strong>역할 카드(상황극)</strong>나 <strong>짝 인터뷰 → 옆 팀에 간접화법으로 전달하기</strong>로 확장해 보세요.</li>
+                <li><strong>읽기 스캐닝:</strong> 본문을 처음부터 끝까지 해석하기보다, 칠판에 <strong>[장점 vs 단점]</strong> 또는 <strong>[조사 대상 / 1·2위 / 비율(%) / 원인]</strong> 표를 그려두고 학생들과 빈칸을 채우며 읽으면 TOPIK 53번 쓰기까지 자연스럽게 연결됩니다.</li>
+              </ul>
+            </div>
+          `;
+        }
+
+        // 해당 과 전체 문법 요약 바로 보기
+        bodyHtml += `
+          <div class="mt-6 pt-5 border-t border-champagne">
+            <h4 class="text-xs font-extrabold text-[#8E7D8B] uppercase tracking-wider mb-2.5">${unitObj.unit} 전체 핵심 문법 4개 빠른 전환</h4>
+            <div class="flex flex-wrap gap-2">
+              ${unitObj.grammars.map((g, idx) => `
+                <button onclick="openGrammarModal('${unitObj.unit}', ${idx})"
+                  class="px-3 py-1.5 rounded-xl bg-ivory hover:bg-plum-soft text-[#3D313B] hover:text-plum border border-champagne text-xs font-bold transition-colors">
+                  ${g.name} →
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml += `
+          <div class="p-6 rounded-2xl bg-ivory border border-champagne text-sm text-[#5B4F59] leading-relaxed">
+            <strong>📌 학사 일정 안내:</strong> ${item.title}<br>
+            <span class="text-xs text-[#8E7D8B] mt-2 block">※ 시험 기간에는 감독관 확인 사항(전자기기 전원 끄기, 조기 퇴실 금지, 성적 입력 마감)을 확인해 주세요.</span>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = headerHtml + bodyHtml;
+    }
+
+    function renderGrammarCardHtml(g) {
+      return `
+        <div class="rounded-2xl border border-champagne bg-white overflow-hidden mb-5 shadow-xs">
+          <div class="px-5 py-3.5 bg-plum-soft/70 border-b border-plum-border flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-plum">📌 ${g.name}</h3>
+            <span class="text-[11px] font-bold text-plum/80 bg-white px-2.5 py-0.5 rounded-full border border-plum-border">1~2급 눈높이 가이드</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <div>
+              <div class="text-xs font-extrabold text-[#8E7D8B] mb-1">🗣️ 교사 설명 스크립트</div>
+              <p class="text-sm text-[#2D242C] font-medium leading-relaxed">${g.easy}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-ivory border border-champagne">
+              <div class="text-xs font-extrabold text-[#8E6636] mb-1">⚠️ 형태 및 주의점</div>
+              <p class="text-xs sm:text-sm text-[#4A3E48]">${g.form}</p>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold text-[#8E7D8B] mb-1.5">💬 대표 예문</div>
+              <ul class="space-y-1.5 text-sm text-[#2D242C]">
+                ${g.ex.map(e => `<li class="flex items-start gap-2"><span class="text-rose-gold font-bold">•</span><span>${e}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-soft/60 border border-rose-border">
+              <div class="text-xs font-extrabold text-rose-dark mb-1">⚖️ 배운 문법과의 차이점: ${g.diff[0]}</div>
+              <p class="text-xs sm:text-sm text-[#4A3E48] leading-relaxed">${g.diff[1]}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. TAB 2: 1~16과 어휘·문법 사전 & 피동/사동 모달
+    // =========================================================================
+    function renderDictChips() {
+      const container = document.getElementById('dict-unit-chips');
+      const list = [{ unit: 'ALL', title: '전체 보기' }, ...UNITS_MASTER];
+      container.innerHTML = list.map(u => {
+        const active = selectedDictUnit === u.unit;
+        return `
+          <button onclick="setDictUnit('${u.unit}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              active
+                ? 'bg-plum text-white shadow-sm'
+                : 'bg-ivory text-[#5B4F59] hover:bg-plum-soft hover:text-plum border border-champagne'
+            }">
+            ${u.unit === 'ALL' ? '전체 (1~16과)' : `${u.unit}`}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setDictUnit(u) {
+      selectedDictUnit = u;
+      renderDictChips();
+      renderDictContent();
+    }
+
+    function renderDictContent() {
+      const container = document.getElementById('dict-content');
+      const list = selectedDictUnit === 'ALL' ? UNITS_MASTER : UNITS_MASTER.filter(u => u.unit === selectedDictUnit);
+
+      container.innerHTML = list.map(u => `
+        <div class="card-luxury rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-plum/40 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-extrabold text-[#2D242C]">
+                <span class="text-plum mr-1">${u.unit}</span> ${u.title}
+              </h3>
+              <span class="text-[11px] font-bold text-[#8E6636] bg-gold-soft px-2 py-0.5 rounded-lg border border-gold-border">문법 4 · 어휘 2세트</span>
+            </div>
+
+            <!-- 문법 4개 (클릭 시 가이드 모달) -->
+            <div class="mb-3.5">
+              <div class="text-[11px] font-bold text-[#8E7D8B] mb-1.5">핵심 문법 (클릭하여 교사 가이드 보기)</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${u.grammars.map((g, idx) => `
+                  <button onclick="openGrammarModal('${u.unit}', ${idx})"
+                    class="px-2.5 py-1 rounded-lg bg-plum-soft hover:bg-plum hover:text-white text-plum border border-plum-border text-xs font-bold transition-colors">
+                    ${g.name}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 어휘 1 & 2 -->
+            <div class="space-y-2 text-xs text-[#5B4F59]">
+              <div class="p-2.5 rounded-xl bg-ivory border border-champagne/70">
+                <span class="font-extrabold text-[#8E6636] mr-1">[어휘 1]</span> ${u.v1.slice(0, 10).join(', ')}${u.v1.length > 10 ? ' 등' : ''}
+              </div>
+              <div class="p-2.5 rounded-xl bg-ivory border border-champagne/70">
+                <span class="font-extrabold text-rose-dark mr-1">[어휘 2]</span> ${u.v2.slice(0, 10).join(', ')}${u.v2.length > 10 ? ' 등' : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openGrammarModal(unitName, gIdx) {
+      const u = UNITS_MASTER.find(x => x.unit === unitName);
+      if (!u || !u.grammars[gIdx]) return;
+      document.getElementById('modal-title').textContent = `${u.unit} ${u.title} · 문법 가이드`;
+      document.getElementById('modal-body').innerHTML = renderGrammarCardHtml(u.grammars[gIdx]);
+      document.getElementById('special-modal').classList.remove('hidden');
+    }
+
+    function openSpecialModal(type) {
+      const modal = document.getElementById('special-modal');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-body');
+
+      if (type === 'passive') {
+        title.textContent = '✨ 7과·13과 피동사 한눈에 정리표';
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-plum-soft/50 border border-plum-border">
+              <h4 class="font-extrabold text-plum mb-2">7과: 짧은 피동 (-이/히/리/기-)</h4>
+              <ul class="space-y-1 text-xs sm:text-sm text-[#3D313B]">
+                <li><b>-이-:</b> 보다→보이다, 놓다→놓이다, 쌓다→쌓이다, 쓰다→쓰이다, 모으다→모이다, 바꾸다→바뀌다</li>
+                <li><b>-히-:</b> 읽다→읽히다, 막다→막히다, 잡다→잡히다, 닫다→닫히다, 밟다→밟히다</li>
+                <li><b>-리-:</b> 듣다→들리다, 팔다→팔리다, 열다→열리다, 물다→물리다, 걸다→걸리다</li>
+                <li><b>-기-:</b> 안다→안기다, 빼앗다→빼앗기다, 끊다→끊기다, 쫓다→쫓기다</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-soft/50 border border-rose-border">
+              <h4 class="font-extrabold text-rose-dark mb-2">13과: 긴 피동 (-아/어지다)</h4>
+              <ul class="space-y-1 text-xs sm:text-sm text-[#3D313B]">
+                <li>끄다 → <b>꺼지다</b> / 켜다 → <b>켜지다</b></li>
+                <li>찢다 → <b>찢어지다</b> / 깨다 → <b>깨지다</b></li>
+                <li>끊다 → <b>끊어지다</b> / 쏟다 → <b>쏟아지다</b></li>
+                <li>짓다 → <b>지어지다</b> / 세우다 → <b>세워지다</b></li>
+                <li>지키다 → <b>지켜지다</b> / 정하다 → <b>정해지다</b></li>
+                <li>만들다 → <b>만들어지다</b> / 부수다 → <b>부서지다</b></li>
+                <li>그리다 → <b>그려지다</b> / 지우다 → <b>지워지다</b></li>
+              </ul>
+            </div>
+          </div>
+        `;
+      } else {
+        title.textContent = '✨ 11과 사동사 한눈에 정리표 (-이/히/리/기/우/추-)';
+        body.innerHTML = `
+          <div class="p-4 rounded-2xl bg-gold-soft/50 border border-gold-border text-xs sm:text-sm text-[#3D313B] space-y-2 leading-relaxed">
+            <p><b>-이-:</b> 먹다→먹이다, 보다→보이다(보여주다), 죽다→죽이다, 속다→속이다, 줄다→줄이다, 붙다→붙이다, 끓다→끓이다, 녹다→녹이다, 높다→높이다</p>
+            <p><b>-히-:</b> 넓다→넓히다, 읽다→읽히다, 밝다→밝히다, 좁다→좁히다, 앉다→앉히다, 익다→익히다, 입다→입히다, 맞다→맞히다, 눕다→눕히다</p>
+            <p><b>-리-:</b> 살다→살리다, 알다→알리다, 울다→울리다, 날다→날리다</p>
+            <p><b>-기-:</b> 남다→남기다, 씻다→씻기다, 빗다→빗기다, 웃다→웃기다, 맡다→맡기다, 신다→신기다, 벗다→벗기다, 감다→감기다</p>
+            <p><b>-우/추-:</b> 깨다→깨우다, 비다→비우다, 서다→세우다, 자다→재우다, 쓰다→씌우다, 타다→태우다, 늦다→늦추다, 맞다→맞추다</p>
+          </div>
+        `;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeSpecialModal() {
+      document.getElementById('special-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 8. TAB 3: 문제 은행 (복붙, 다운로드, 커스텀 추가)
+    // =========================================================================
+    function openQBankById(id) {
+      selectedQBankId = id;
+      switchTab('qbank');
+      renderQBankSidebar();
+      renderQuestionPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQBankSidebar() {
+      const sidebar = document.getElementById('qbank-sidebar');
+      const units = Array.from(new Set(qbankData.map(q => q.unit)));
+
+      sidebar.innerHTML = units.map(u => {
+        const sets = qbankData.filter(q => q.unit === u);
+        return `
+          <div>
+            <div class="text-[11px] font-extrabold text-[#8E7D8B] uppercase tracking-wider px-2 mb-1.5">${u} 문제 세트</div>
+            <div class="space-y-1">
+              ${sets.map(q => {
+                const active = q.id === selectedQBankId;
+                return `
+                  <button onclick="selectQBank('${q.id}')"
+                    class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm transition-all flex items-center justify-between gap-2 ${
+                      active
+                        ? 'bg-plum text-white font-bold shadow-sm'
+                        : 'bg-ivory hover:bg-plum-soft text-[#3D313B] hover:text-plum font-medium border border-champagne/60'
+                    }">
+                    <span class="truncate">${q.type}</span>
+                    <span class="text-xs ${active ? 'text-white/70' : 'text-[#9B8D98]'}">→</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectQBank(id) {
+      selectedQBankId = id;
+      renderQBankSidebar();
+      renderQuestionPreview();
+    }
+
+    function renderQuestionPreview() {
+      const qSet = qbankData.find(q => q.id === selectedQBankId);
+      const showAns = document.getElementById('toggle-answers').checked;
+      document.getElementById('toggle-answers-label').textContent = showAns ? '정답 보기 (교사용)' : '정답 숨기기 (학생용)';
+
+      const box = document.getElementById('qbank-preview');
+      if (!qSet) return;
+
+      let html = `
+        <div class="border-b border-champagne pb-4">
+          <span class="inline-block text-xs font-bold text-plum bg-plum-soft px-2.5 py-0.5 rounded-lg mb-2 border border-plum-border">${qSet.unit} · ${qSet.type}</span>
+          <h2 class="text-xl font-extrabold text-[#2D242C]">${qSet.title}</h2>
+          <p class="text-xs sm:text-sm text-[#7D6E7B] mt-1">${qSet.desc}</p>
+        </div>
+      `;
+
+      qSet.parts.forEach(part => {
+        html += `
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-[#2D242C]">${part.heading}</h3>
+            <div class="p-3.5 rounded-xl bg-ivory border border-champagne text-xs sm:text-sm font-medium text-[#4A3E48] leading-relaxed">
+              <span class="font-extrabold text-plum mr-1.5">[보기]</span>${part.box}
+            </div>
+            <div class="space-y-3.5">
+              ${part.items.map(item => `
+                <div class="p-4 rounded-xl border border-champagne/80 bg-[#FDFBF9]">
+                  <div class="text-xs font-extrabold text-plum mb-1.5">${item.num}.</div>
+                  <div class="space-y-1 text-sm text-[#2D242C] leading-relaxed">
+                    ${item.lines.map(l => `<p>${l}</p>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (showAns) {
+        html += `
+          <div class="mt-6 p-5 rounded-2xl bg-gold-soft/70 border border-gold-border">
+            <h3 class="text-sm font-extrabold text-[#8E6636] mb-3">🔑 정답지</h3>
+            <div class="space-y-3 text-xs sm:text-sm text-[#4A3E48]">
+              ${qSet.parts.map(p => `
+                <div>
+                  <div class="font-bold mb-1">${p.heading}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">
+                    ${p.items.map(i => `<div><span class="font-extrabold text-[#8E6636]">${i.num}.</span> ${i.answer}</div>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
+    }
+
+    function buildPlainText(qSet, includeAns) {
+      let out = `${qSet.title}\n========================================\n\n`;
+      qSet.parts.forEach(p => {
+        out += `${p.heading}\n[보기] ${p.box}\n\n`;
+        p.items.forEach(i => {
+          out += `${i.num}.\n${i.lines.join('\n')}\n\n`;
+        });
+        out += `----------------------------------------\n\n`;
+      });
+      if (includeAns) {
+        out += `[정답]\n`;
+        qSet.parts.forEach(p => {
+          out += `▶ ${p.heading}\n`;
+          p.items.forEach(i => { out += `${i.num}. ${i.answer}\n`; });
+          out += `\n`;
+        });
+      }
+      return out;
+    }
+
+    function copyCurrentQuestionSet() {
+      const qSet = qbankData.find(q => q.id === selectedQBankId);
+      const includeAns = document.getElementById('toggle-answers').checked;
+      copyText(buildPlainText(qSet, includeAns));
+    }
+
+    function downloadCurrentQuestionSet(fmt) {
+      const qSet = qbankData.find(q => q.id === selectedQBankId);
+      const includeAns = document.getElementById('toggle-answers').checked;
+      const suffix = includeAns ? '_교사용' : '_학생용';
+      const name = `${qSet.unit}_${qSet.type.replace(/\s+/g, '_')}${suffix}`;
+
+      let blob, filename;
+      if (fmt === 'doc') {
+        let body = `<h2 style="font-size:16pt;">${qSet.title}</h2><p style="font-size:10pt;color:#666;">이름: _________________ &nbsp;&nbsp; 날짜: _________________</p>`;
+        qSet.parts.forEach(p => {
+          body += `<h3 style="font-size:12pt;margin-top:16px;">${p.heading}</h3><div style="border:1px solid #999;padding:10px;background:#faf7f4;font-size:10.5pt;margin-bottom:12px;"><b>[보기]</b> ${p.box}</div>`;
+          p.items.forEach(i => { body += `<p style="font-size:11pt;line-height:1.6;"><b>${i.num}.</b><br>${i.lines.join('<br>')}</p>`; });
+        });
+        if (includeAns) {
+          body += `<hr><h3>[정답]</h3>`;
+          qSet.parts.forEach(p => { body += `<p><b>${p.heading}</b><br>${p.items.map(i => `${i.num}. ${i.answer}`).join(' | ')}</p>`; });
+        }
+        const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>body{font-family:'Malgun Gothic',sans-serif;}</style></head><body>${body}</body></html>`;
+        blob = new Blob(['\ufeff' + docHtml], { type: 'application/msword;charset=utf-8' });
+        filename = `${name}.doc`;
+      } else {
+        blob = new Blob([buildPlainText(qSet, includeAns)], { type: 'text/plain;charset=utf-8' });
+        filename = `${name}.txt`;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`${filename} 다운로드 완료!`);
+    }
+
+    function toggleAddQuestionForm() {
+      document.getElementById('add-q-form').classList.toggle('hidden');
+    }
+
+    function saveCustomQuestion() {
+      const unit = document.getElementById('new-q-unit').value.trim() || '기타';
+      const type = document.getElementById('new-q-type').value.trim() || '교사 추가 문제';
+      const box = document.getElementById('new-q-box').value.trim() || '알맞은 표현을 쓰세요.';
+      const linesRaw = document.getElementById('new-q-lines').value.trim();
+      const answer = document.getElementById('new-q-answer').value.trim() || '정답 미입력';
+
+      if (!linesRaw) {
+        showToast('대화 내용을 입력해 주세요.', '⚠️');
+        return;
+      }
+
+      const newSet = {
+        id: 'q-custom-' + Date.now(),
+        unit, type,
+        title: `[${unit}] ${type}`,
+        desc: '선생님이 직접 추가한 맞춤형 문제',
+        parts: [{
+          heading: 'Ⅰ. 알맞은 표현을 골라 빈칸을 완성하세요.',
+          box,
+          items: [{ num: 1, lines: linesRaw.split(/\r?\n/), answer }]
+        }]
+      };
+
+      qbankData.push(newSet);
+      saveQBank();
+      selectedQBankId = newSet.id;
+      renderQBankSidebar();
+      renderQuestionPreview();
+      toggleAddQuestionForm();
+      document.getElementById('new-q-lines').value = '';
+      document.getElementById('new-q-answer').value = '';
+      showToast('새 문제가 문제 은행에 저장되었습니다!');
+    }
+
+    // =========================================================================
+    // 9. TAB 4: 세부계획표 관리 (엑셀 붙여넣기, CSV 내보내기, 초기화)
+    // =========================================================================
+    function fillBulkExample() {
+      document.getElementById('bulk-input').value =
+        "2026-12-20\t4주차\t1교시\t5과\t문법\t5과 보충: -더니 vs -았/었더니\n2026-12-20\t4주차\t2교시\t5과\t기능\t우리 반 최고 맛집 소개하기";
+    }
+
+    function importBulkSchedule() {
+      const raw = document.getElementById('bulk-input').value.trim();
+      if (!raw) { showToast('붙여넣을 내용을 입력해 주세요.', '⚠️'); return; }
+
+      const lines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
+      let count = 0;
+      lines.forEach(line => {
+        const cols = line.includes('\t') ? line.split('\t') : line.split(',');
+        if (cols.length >= 2) {
+          scheduleData.push({
+            id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            date: (cols[0] || '').trim(),
+            week: (cols[1] || '추가').trim(),
+            period: (cols[2] || '1교시').trim(),
+            unit: (cols[3] || '기타').trim(),
+            category: (cols[4] || '어휘').trim(),
+            title: (cols[5] || cols[cols.length - 1] || '새 진도').trim()
+          });
+          count++;
+        }
+      });
+
+      if (count > 0) {
+        saveSchedule();
+        renderScheduleList();
+        renderManageList();
+        document.getElementById('bulk-input').value = '';
+        showToast(`${count}개 진도가 날짜순으로 정렬되어 추가되었습니다!`);
+      } else {
+        showToast('형식을 확인해 주세요. (날짜/주차/교시/과/영역/진도제목)', '⚠️');
+      }
+    }
+
+    function deleteScheduleItem(id) {
+      scheduleData = scheduleData.filter(s => s.id !== id);
+      saveSchedule();
+      if (selectedScheduleId === id) selectedScheduleId = scheduleData[0]?.id || null;
+      renderScheduleList();
+      renderGuidePanel();
+      renderManageList();
+      showToast('일정이 삭제되었습니다.', '🗑️');
+    }
+
+    function confirmResetSchedule() {
+      scheduleData = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+      saveSchedule();
+      selectedWeek = 'ALL';
+      selectedScheduleId = scheduleData[0].id;
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+      renderWeekFilters();
+      renderScheduleList();
+      renderGuidePanel();
+      renderManageList();
+      showToast('26-4학기 기본 세부계획표로 초기화되었습니다.');
+    }
+
+    function exportScheduleCSV() {
+      let csv = '\ufeff날짜,주차,교시,과,영역,진도제목\n';
+      scheduleData.forEach(s => {
+        const safeTitle = `"${(s.title || '').replace(/"/g, '""')}"`;
+        csv += `${s.date},${s.week || ''},${s.period || ''},${s.unit},${s.category},${safeTitle}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = '성균한국어_3급_세부계획표_26-4.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV 파일이 다운로드되었습니다!');
+    }
+
+    function renderManageList() {
+      document.getElementById('manage-total-count').textContent = scheduleData.length;
+      const list = document.getElementById('manage-list');
+      list.innerHTML = scheduleData.map(s => `
+        <div class="py-2.5 px-2 flex items-center justify-between gap-3 hover:bg-ivory rounded-xl">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="text-xs font-bold text-plum font-mono">${s.date}</span>
+              <span class="text-[10px] font-bold text-[#8E6636]">${s.week}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${getCatBadge(s.category)}">${s.category}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-[#2D242C] truncate">${s.title}</div>
+          </div>
+          <button onclick="deleteScheduleItem('${s.id}')" class="shrink-0 text-xs font-bold text-rose-dark hover:bg-rose-soft px-2.5 py-1 rounded-lg transition-colors">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
